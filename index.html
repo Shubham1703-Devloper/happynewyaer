@@ -29,10 +29,8 @@
     property="og:description"
     content="Enter your name to create a personalized Happy New Year 2027 greeting link, play Santa's Spin &amp; Win wheel, and share wishes on WhatsApp &amp; Instagram!"
   />
-  <meta property="og:image" content="https://happynewyear2027.fun/assets/iphone-18-pro-max.jpg" />
-  <meta property="og:image:width" content="1024" />
-  <meta property="og:image:height" content="1024" />
-  <meta property="og:image:alt" content="Happy New Year 2027 Fireworks &amp; Santa Gift iPhone 18 Pro Max Spin Wheel" />
+  <meta property="og:image" content="https://happynewyear2027.fun/assets/happy-new-year-2027-card.jpg" />
+  <meta property="og:image:alt" content="Happy New Year 2027 Fireworks &amp; Wishes Card" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -42,7 +40,7 @@
     name="twitter:description"
     content="Create your personalized Happy New Year 2027 name link, spin Santa's gift wheel, and share on WhatsApp &amp; Instagram!"
   />
-  <meta name="twitter:image" content="https://happynewyear2027.fun/assets/iphone-18-pro-max.jpg" />
+  <meta name="twitter:image" content="https://happynewyear2027.fun/assets/happy-new-year-2027-card.jpg" />
   <meta name="theme-color" content="#070b1e" />
 
   <!-- Structured Data (Schema.org JSON-LD for Google & AI Search Engines) -->
@@ -124,10 +122,6 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
-  <!-- ========================================================================
-       MONETAG PUSH NOTIFICATIONS (Zone 12442571)
-       ======================================================================== -->
-  <script src="https://5gvci.com/act/files/tag.min.js?z=12442571" data-cfasync="false" async></script>
 </head>
 <body class="intro-pending">
   <noscript><style>.intro-pending .page-wrapper,.intro-pending .site-footer{opacity:1!important;transform:none!important;pointer-events:auto!important;}</style></noscript>
@@ -135,12 +129,47 @@
   <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
 
   <div class="desktop-ad-shell">
-    <!-- LEFT SIDE AD RAIL (Desktop >= 1340px — Monetag / Adsterra 160x600) -->
-    <aside id="ad-slot-left-rail" class="ad-rail ad-rail-left" aria-label="Left Side Ad"><!-- Paste Monetag / Adsterra 160x600 Left Skyscraper <script> here --></aside>
+    <!-- LEFT SIDE AD RAIL (Desktop >= 1340px — Adsterra 160x600) -->
+    <aside id="ad-slot-left-rail" class="ad-rail ad-rail-left" aria-label="Left Side Ad">
+      <script>
+        if (window.innerWidth >= 1340) {
+          window.atOptions = {
+            key: 'e868b344ac7f88f9da5504ad6a6aebb9',
+            format: 'iframe',
+            height: 600,
+            width: 160,
+            params: {}
+          };
+          document.write('<scr' + 'ipt data-cfasync="false" src="https://bicea.org/22/e868b344ac7f88f9da5504ad6a6aebb9"></scr' + 'ipt>');
+        }
+      </script>
+    </aside>
 
     <main class="page-wrapper">
-      <!-- AD SLOT 1: Top Banner (728x90 Desktop / 320x50 Mobile) -->
-      <aside id="ad-slot-top-banner" class="ad-slot ad-slot-leaderboard" aria-label="Advertisement"><!-- Paste Monetag / Adsterra 728x90 or 320x50 Banner <script> here --></aside>
+      <!-- AD SLOT 1: Top Banner (Adsterra 728x90 Desktop / 320x50 Mobile) -->
+      <aside id="ad-slot-top-banner" class="ad-slot ad-slot-leaderboard" aria-label="Advertisement">
+        <script>
+          if (window.innerWidth >= 768) {
+            window.atOptions = {
+              key: '2cb1bf874e68dd413ed466f4d50d4a37',
+              format: 'iframe',
+              height: 90,
+              width: 728,
+              params: {}
+            };
+            document.write('<scr' + 'ipt data-cfasync="false" src="https://bicea.org/22/2cb1bf874e68dd413ed466f4d50d4a37"></scr' + 'ipt>');
+          } else {
+            window.atOptions = {
+              key: 'a9b712bb63f952f1b80b86ca8bff7bf4',
+              format: 'iframe',
+              height: 50,
+              width: 320,
+              params: {}
+            };
+            document.write('<scr' + 'ipt data-cfasync="false" src="https://bicea.org/22/a9b712bb63f952f1b80b86ca8bff7bf4"></scr' + 'ipt>');
+          }
+        </script>
+      </aside>
 
       <!-- 1. Compact Welcome Screen (Fits cleanly in first viewport) -->
     <section id="welcome" class="hero-section section-card">
@@ -233,10 +262,18 @@
             Please enter your sender name first!
           </p>
 
-          <!-- Instant Personalized Wish Card -->
+          <!-- Instant Personalized Wish Card + Generated Image -->
           <div id="generatedWishCard" class="generated-wish-card hidden">
             <div class="wish-card-spark">Your 2027 Blessing Card</div>
+            <img
+              id="generatedWishImage"
+              class="wish-card-image hidden"
+              alt="Personalized Happy New Year 2027 Greeting Card"
+            />
             <p id="generatedWishText" class="wish-card-body"></p>
+            <button id="shareImageBtn" type="button" class="btn btn-gold-outline btn-small">
+              🖼️ Share / Download Image Card
+            </button>
           </div>
 
           <!-- Clickable Personalized Share Link -->
@@ -278,8 +315,11 @@
       </div>
     </section>
 
-    <!-- AD SLOT 2: In-Feed Native Banner (Monetag / Adsterra) -->
-    <aside id="ad-slot-native" class="ad-slot ad-slot-native" aria-label="Sponsored"><!-- Paste Monetag / Adsterra Native Banner <script> here --></aside>
+    <!-- AD SLOT 2: Adsterra Native Banner -->
+    <aside id="ad-slot-native" class="ad-slot ad-slot-native" aria-label="Sponsored">
+      <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/14ee7a69789c41dccbcb2dcb57330ee5"></script>
+      <div id="container-14ee7a69789c41dccbcb2dcb57330ee5"></div>
+    </aside>
 
     <!-- 2. Spin & Win Wheel (Directly below Native Ad Slot) -->
     <section id="spin-section" class="spin-section section-card">
@@ -379,8 +419,19 @@
             </ul>
           </div>
 
-          <!-- AD SLOT 3: Medium Rectangle (300x250) -->
-          <aside id="ad-slot-rectangle" class="ad-slot ad-slot-rectangle" aria-label="Advertisement"><!-- Paste Monetag / Adsterra 300x250 Banner <script> here --></aside>
+          <!-- AD SLOT 3: Adsterra Medium Rectangle (300x250) -->
+          <aside id="ad-slot-rectangle" class="ad-slot ad-slot-rectangle" aria-label="Advertisement">
+            <script>
+              window.atOptions = {
+                key: '75d17062cf50bbcb4726c0f61d936a5b',
+                format: 'iframe',
+                height: 250,
+                width: 300,
+                params: {}
+              };
+            </script>
+            <script data-cfasync="false" src="https://bicea.org/22/75d17062cf50bbcb4726c0f61d936a5b"></script>
+          </aside>
         </aside>
       </div>
     </section>
@@ -417,12 +468,47 @@
       </div>
     </section>
 
-    <!-- AD SLOT 4: Bottom Banner (728x90 Desktop / 320x50 Mobile) -->
-    <aside id="ad-slot-bottom-banner" class="ad-slot ad-slot-leaderboard" aria-label="Advertisement"><!-- Paste Monetag / Adsterra Bottom Banner <script> here --></aside>
+    <!-- AD SLOT 4: Bottom Banner (Adsterra 468x60 Tablet/Desktop / 320x50 Mobile) -->
+    <aside id="ad-slot-bottom-banner" class="ad-slot ad-slot-bottom" aria-label="Advertisement">
+      <script>
+        if (window.innerWidth >= 500) {
+          window.atOptions = {
+            key: '4b491abd2c5c256233de5d75f018a67e',
+            format: 'iframe',
+            height: 60,
+            width: 468,
+            params: {}
+          };
+          document.write('<scr' + 'ipt data-cfasync="false" src="https://bicea.org/22/4b491abd2c5c256233de5d75f018a67e"></scr' + 'ipt>');
+        } else {
+          window.atOptions = {
+            key: 'a9b712bb63f952f1b80b86ca8bff7bf4',
+            format: 'iframe',
+            height: 50,
+            width: 320,
+            params: {}
+          };
+          document.write('<scr' + 'ipt data-cfasync="false" src="https://bicea.org/22/a9b712bb63f952f1b80b86ca8bff7bf4"></scr' + 'ipt>');
+        }
+      </script>
+    </aside>
     </main>
 
-    <!-- RIGHT SIDE AD RAIL (Desktop >= 1340px — Monetag / Adsterra 160x600) -->
-    <aside id="ad-slot-right-rail" class="ad-rail ad-rail-right" aria-label="Right Side Ad"><!-- Paste Monetag / Adsterra 160x600 Right Skyscraper <script> here --></aside>
+    <!-- RIGHT SIDE AD RAIL (Desktop >= 1340px — Adsterra 160x300) -->
+    <aside id="ad-slot-right-rail" class="ad-rail ad-rail-right" aria-label="Right Side Ad">
+      <script>
+        if (window.innerWidth >= 1340) {
+          window.atOptions = {
+            key: 'c3bdb6ad4730330b60cf685679d99633',
+            format: 'iframe',
+            height: 300,
+            width: 160,
+            params: {}
+          };
+          document.write('<scr' + 'ipt data-cfasync="false" src="https://bicea.org/22/c3bdb6ad4730330b60cf685679d99633"></scr' + 'ipt>');
+        }
+      </script>
+    </aside>
   </div>
 
   <footer class="site-footer">
@@ -487,8 +573,8 @@
 
   <script src="script.js"></script>
   <!-- ========================================================================
-       MONETAG TAG (Zone 12442590) & GLOBAL AD SCRIPTS
+       ADSTERRA SOCIAL BAR
        ======================================================================== -->
-  <script>(function(s){s.dataset.zone='12442590',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <script data-cfasync="false" src="https://bicea.org/14/e0b831582e05b64f07e048529d15659f"></script>
 </body>
 </html>

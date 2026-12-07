@@ -21,7 +21,7 @@ module.exports = function handler(req, res) {
 
   const whatsappText =
     `🎉 Happy New Year 2027! 🎉\n\n` +
-    `A special New Year surprise is waiting for you and your family!\n\n` +
+    `A special New Year surprise is waiting for you and your family! - ${sender}\n\n` +
     `🎁 Open this link and celebrate with a fun Spin & Win game:\n\n` +
     `${shareUrl}\n\n` +
     `Wishing you a wonderful 2027! ❤️`;

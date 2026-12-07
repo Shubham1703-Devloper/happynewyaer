@@ -17,31 +17,11 @@
   };
 
   /* ------------------------------------------------------------------------
-     Adsterra / Monetag Direct Link Integration (Optional)
-     Paste your Adsterra Direct Link or Monetag Direct Link URL below to open
-     it when users click "WATCH AD & GET EXTRA SPIN". When empty (''), the
-     built-in 10-second festive preview countdown runs automatically.
+     Adsterra Smart Link Integration (Extra Spin Button)
      ------------------------------------------------------------------------ */
   const AD_CONFIG = {
-    directLinkUrl: 'https://uplcm.com/4/12442598',
-    vignetteZoneId: '12442602',
-    vignetteSrc: 'https://n6wxm.com/vignette.min.js',
+    directLinkUrl: 'https://arwf.org/4/1936f8b28ff9c48ceeb1beb42e64d008',
   };
-
-  let vignetteLoaded = false;
-
-  function triggerExtraSpinVignette() {
-    if (vignetteLoaded || !AD_CONFIG.vignetteSrc) return;
-    vignetteLoaded = true;
-    try {
-      const s = document.createElement('script');
-      s.dataset.zone = AD_CONFIG.vignetteZoneId;
-      s.src = AD_CONFIG.vignetteSrc;
-      ([document.documentElement, document.body].filter(Boolean).pop()).appendChild(s);
-    } catch (_) {
-      // Fail silently if blocked
-    }
-  }
 
   /* ------------------------------------------------------------------------
      Wheel Definition:
@@ -172,7 +152,9 @@
     generateWishBtn: document.getElementById('generateWishBtn'),
     nameError: document.getElementById('nameError'),
     generatedWishCard: document.getElementById('generatedWishCard'),
+    generatedWishImage: document.getElementById('generatedWishImage'),
     generatedWishText: document.getElementById('generatedWishText'),
+    shareImageBtn: document.getElementById('shareImageBtn'),
     shareUrlPreview: document.getElementById('shareUrlPreview'),
     whatsappShareBtn: document.getElementById('whatsappShareBtn'),
     instagramShareBtn: document.getElementById('instagramShareBtn'),
@@ -1124,7 +1106,6 @@
     if (AD_CONFIG.directLinkUrl) {
       window.open(AD_CONFIG.directLinkUrl, '_blank', 'noopener,noreferrer');
     }
-    triggerExtraSpinVignette();
 
     clearInterval(adInterval);
     adUnlockAt = Date.now() + AD_DURATION_MS;
@@ -1166,11 +1147,203 @@
   /* ------------------------------------------------------------------------
      Unified Post-Spin Create & Share (Wishes + WhatsApp)
      ------------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------------
+     Personalized Wish Card Image Generator (Ornamental Bokeh 1080x1080)
+     ------------------------------------------------------------------------ */
+  function drawCardSparkle(ctx, cx, cy, size, alpha) {
+    ctx.save();
+    const glow = ctx.createRadialGradient(cx, cy, 1, cx, cy, size * 1.45);
+    glow.addColorStop(0, `rgba(255, 245, 100, ${alpha})`);
+    glow.addColorStop(0.45, `rgba(245, 225, 65, ${alpha * 0.42})`);
+    glow.addColorStop(1, 'rgba(245, 225, 65, 0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(cx, cy, size * 1.45, 0, TWO_PI);
+    ctx.fill();
+
+    ctx.fillStyle = `rgba(255, 246, 125, ${alpha})`;
+    ctx.beginPath();
+    const inner = size * 0.22;
+    for (let i = 0; i < 8; i += 1) {
+      const rad = i % 2 === 0 ? size : inner;
+      const ang = (i * Math.PI) / 4;
+      const px = cx + Math.cos(ang) * rad;
+      const py = cy + Math.sin(ang) * rad;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawCardOrnament(ctx, cx, cy, flipY = false) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    if (flipY) ctx.scale(1, -1);
+    ctx.strokeStyle = '#4a312c';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    [-1, 1].forEach((dir) => {
+      ctx.save();
+      ctx.scale(dir, 1);
+
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(0, 8);
+      ctx.bezierCurveTo(14, -18, 44, -24, 54, -6);
+      ctx.bezierCurveTo(60, 6, 44, 16, 34, 6);
+      ctx.stroke();
+
+      ctx.lineWidth = 4.2;
+      ctx.beginPath();
+      ctx.moveTo(18, 8);
+      ctx.bezierCurveTo(72, 28, 168, 26, 242, 6);
+      ctx.bezierCurveTo(286, -8, 308, -32, 288, -46);
+      ctx.bezierCurveTo(268, -60, 244, -44, 254, -26);
+      ctx.bezierCurveTo(262, -12, 280, -18, 276, -32);
+      ctx.stroke();
+
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(68, 10);
+      ctx.bezierCurveTo(114, -22, 178, -32, 216, -8);
+      ctx.bezierCurveTo(234, 6, 222, 24, 202, 16);
+      ctx.stroke();
+
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.moveTo(124, 16);
+      ctx.bezierCurveTo(150, 36, 188, 34, 194, 16);
+      ctx.stroke();
+
+      ctx.restore();
+    });
+
+    ctx.fillStyle = '#4a312c';
+    ctx.beginPath();
+    ctx.arc(0, -12, 4.5, 0, TWO_PI);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function buildWishImageCanvas(name) {
+    const canvas = document.createElement('canvas');
+    const W = 1080;
+    const H = 1080;
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    // Soft warm tan-to-cream gradient background
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+    bgGrad.addColorStop(0, '#847064');
+    bgGrad.addColorStop(0.30, '#b8a594');
+    bgGrad.addColorStop(0.62, '#e5dbcb');
+    bgGrad.addColorStop(1, '#f9f4ea');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    const radialGlow = ctx.createRadialGradient(W / 2, H * 0.72, 40, W / 2, H * 0.72, W * 0.56);
+    radialGlow.addColorStop(0, 'rgba(255, 252, 242, 0.72)');
+    radialGlow.addColorStop(1, 'rgba(255, 252, 242, 0)');
+    ctx.fillStyle = radialGlow;
+    ctx.fillRect(0, 0, W, H);
+
+    // Gentle out-of-focus bokeh lights along the left & right sides
+    const bokehSpots = [
+      [88, 120, 68, 'rgba(255,255,255,0.22)'], [175, 225, 52, 'rgba(255,238,130,0.23)'],
+      [70, 315, 58, 'rgba(255,255,255,0.19)'], [145, 430, 44, 'rgba(255,236,120,0.17)'],
+      [82, 540, 50, 'rgba(255,255,255,0.14)'], [195, 105, 42, 'rgba(255,255,255,0.16)'],
+      [985, 125, 70, 'rgba(255,255,255,0.22)'], [905, 235, 54, 'rgba(255,240,135,0.23)'],
+      [1005, 345, 56, 'rgba(255,255,255,0.19)'], [930, 445, 44, 'rgba(255,236,120,0.17)'],
+      [995, 555, 48, 'rgba(255,255,255,0.14)'], [875, 100, 42, 'rgba(255,255,255,0.16)'],
+    ];
+    bokehSpots.forEach(([x, y, r, color]) => {
+      const g = ctx.createRadialGradient(x, y, r * 0.15, x, y, r);
+      g.addColorStop(0, color);
+      g.addColorStop(0.75, color);
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, TWO_PI);
+      ctx.fill();
+    });
+
+    // Delicate golden star sparkles along the sides
+    const stars = [
+      [82, 170, 22, 0.84], [155, 110, 16, 0.7], [125, 290, 24, 0.86], [75, 420, 17, 0.7],
+      [155, 515, 15, 0.64], [998, 175, 22, 0.84], [920, 115, 16, 0.7], [955, 295, 24, 0.86],
+      [1005, 425, 17, 0.7], [925, 520, 15, 0.64],
+    ];
+    stars.forEach(([x, y, s, a]) => drawCardSparkle(ctx, x, y, s, a));
+
+    // Top calligraphic swirl divider
+    drawCardOrnament(ctx, W / 2, 155, false);
+
+    // Classic bold serif stacked title "HAPPY NEW YEAR 2027"
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#442b27';
+    ctx.font = '700 84px Georgia, "Times New Roman", serif';
+    ctx.fillText('HAPPY', W / 2, 265);
+    ctx.fillText('NEW', W / 2, 362);
+    ctx.fillText('YEAR', W / 2, 459);
+
+    ctx.font = '700 62px Georgia, "Times New Roman", serif';
+    ctx.fillText('2027', W / 2, 548);
+
+    // Bottom calligraphic swirl divider
+    drawCardOrnament(ctx, W / 2, 618, true);
+
+    // Centered wishing message in dark brown sans-serif font
+    ctx.fillStyle = '#4c3631';
+    ctx.font = '500 30px "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif';
+    ctx.fillText('Warmest thoughts and best wishes for a', W / 2, 735);
+    ctx.fillText('Happy New Year. May peace, love, and', W / 2, 783);
+    ctx.fillText('prosperity follow you always.', W / 2, 831);
+
+    // Bold dark brown sender signature
+    ctx.fillStyle = '#3e2622';
+    ctx.font = '700 40px Georgia, "Times New Roman", serif';
+    ctx.fillText(`— ${name}`, W / 2, 934);
+
+    return canvas;
+  }
+
+  function renderWishImagePreview(name) {
+    try {
+      const canvas = buildWishImageCanvas(name);
+      els.generatedWishImage.src = canvas.toDataURL('image/png');
+      els.generatedWishImage.classList.remove('hidden');
+    } catch (_) {
+      // Ignore canvas export errors
+    }
+  }
+
+  function generateWishImageFile(name) {
+    return new Promise((resolve) => {
+      try {
+        const canvas = buildWishImageCanvas(name);
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            resolve(null);
+            return;
+          }
+          const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'friend';
+          resolve(new File([blob], `happy-new-year-2027-${slug}.png`, { type: 'image/png' }));
+        }, 'image/png');
+      } catch (_) {
+        resolve(null);
+      }
+    });
+  }
+
   function buildWishText(name) {
     return (
-      `Happy New Year 2027 to You and Your Family! ❤️\n\n` +
-      `May this year bring lots of happiness, prosperity, good health, and success.\n\n` +
-      `Best Wishes, ${name}`
+      `🎉 Happy New Year 2027! 🎉\n\n` +
+      `A special New Year surprise is waiting for you and your family! - ${name}`
     );
   }
 
@@ -1193,13 +1366,14 @@
   function renderWishCard(name) {
     els.generatedWishText.textContent = buildWishText(name);
     els.generatedWishCard.classList.remove('hidden');
+    renderWishImagePreview(name);
   }
 
   function buildWhatsAppMessage(name) {
     const personalUrl = buildPersonalizedShareUrl(name);
     return (
       `🎉 Happy New Year 2027! 🎉\n\n` +
-      `A special New Year surprise is waiting for you and your family!\n\n` +
+      `A special New Year surprise is waiting for you and your family! - ${name}\n\n` +
       `🎁 Open this link and celebrate with a fun Spin & Win game:\n\n` +
       `${personalUrl}\n\n` +
       `Wishing you a wonderful 2027! ❤️`
@@ -1230,7 +1404,7 @@
     celebrationBg.burstCelebration();
   }
 
-  function handleWhatsAppShare(event) {
+  async function handleWhatsAppShare(event) {
     const name = requireUserName();
     if (!name) {
       event.preventDefault();
@@ -1239,6 +1413,36 @@
 
     renderWishCard(name);
     updateShareLinkPreview();
+
+    const personalUrl = buildPersonalizedShareUrl(name);
+    const message = buildWhatsAppMessage(name);
+    const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+
+    // On mobile browsers supporting Web Share Level 2 files, share BOTH the generated image + link!
+    if (isTouchDevice && navigator.share && navigator.canShare) {
+      const imageFile = await generateWishImageFile(name);
+      if (imageFile && navigator.canShare({ files: [imageFile] })) {
+        event.preventDefault();
+        try {
+          await navigator.share({
+            files: [imageFile],
+            title: `🎉 Happy New Year 2027 from ${name}`,
+            text: message,
+            url: personalUrl,
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+        window.open(
+          `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`,
+          '_blank',
+          'noopener,noreferrer'
+        );
+        return;
+      }
+    }
+
     showToast(`Opening WhatsApp to share your 2027 wish from ${name}!`);
   }
 
@@ -1255,16 +1459,25 @@
     const personalUrl = buildPersonalizedShareUrl(name);
     const message = buildWhatsAppMessage(name);
 
-    // Use native OS share sheet on supported mobile/desktop browsers so Instagram
-    // receives the clickable link directly without needing any copy button.
+    // Share generated wish image + clickable link via native share sheet when supported
     if (navigator.share) {
       event.preventDefault();
+      const imageFile = await generateWishImageFile(name);
       try {
-        await navigator.share({
-          title: `🎉 Happy New Year 2027 from ${name}`,
-          text: message,
-          url: personalUrl,
-        });
+        if (imageFile && navigator.canShare && navigator.canShare({ files: [imageFile] })) {
+          await navigator.share({
+            files: [imageFile],
+            title: `🎉 Happy New Year 2027 from ${name}`,
+            text: message,
+            url: personalUrl,
+          });
+        } else {
+          await navigator.share({
+            title: `🎉 Happy New Year 2027 from ${name}`,
+            text: message,
+            url: personalUrl,
+          });
+        }
         return;
       } catch (err) {
         if (err && err.name === 'AbortError') return;
@@ -1274,6 +1487,43 @@
     }
 
     showToast(`Opening Instagram—share your link from ${name}!`);
+  }
+
+  async function handleShareImage() {
+    const name = requireUserName();
+    if (!name) return;
+
+    renderWishCard(name);
+    const personalUrl = buildPersonalizedShareUrl(name);
+    const message = buildWhatsAppMessage(name);
+    const imageFile = await generateWishImageFile(name);
+
+    if (imageFile && navigator.share && navigator.canShare && navigator.canShare({ files: [imageFile] })) {
+      try {
+        await navigator.share({
+          files: [imageFile],
+          title: `🎉 Happy New Year 2027 from ${name}`,
+          text: message,
+          url: personalUrl,
+        });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+
+    // Desktop fallback: download the generated personalized PNG card
+    if (imageFile) {
+      const dlUrl = URL.createObjectURL(imageFile);
+      const a = document.createElement('a');
+      a.href = dlUrl;
+      a.download = imageFile.name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(dlUrl), 1000);
+      showToast('🎉 Personalized Happy New Year 2027 image saved!');
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -1336,6 +1586,7 @@
     });
     els.whatsappShareBtn.addEventListener('click', handleWhatsAppShare);
     els.instagramShareBtn.addEventListener('click', handleInstagramShare);
+    els.shareImageBtn.addEventListener('click', handleShareImage);
 
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) syncAdCountdown();

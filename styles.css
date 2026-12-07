@@ -1082,6 +1082,17 @@ body.intro-pending .ad-rail {
   margin-bottom: 10px;
 }
 
+.wish-card-image {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin: 0 auto 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 215, 0, 0.45);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
 .wish-card-body {
   margin: 0 0 18px;
   white-space: pre-line;
@@ -1206,6 +1217,16 @@ body.intro-pending .ad-rail {
 
 .ad-slot-rectangle {
   min-height: 250px;
+}
+
+.ad-slot-bottom {
+  min-height: 50px;
+}
+
+@media (min-width: 500px) {
+  .ad-slot-bottom {
+    min-height: 60px;
+  }
 }
 
 @media (min-width: 768px) {
@@ -1644,7 +1665,7 @@ body.intro-pending .ad-rail {
    ========================================================================== */
 @media (max-width: 639px) {
   .page-wrapper {
-    padding: 68px 12px 28px;
+    padding: 16px 12px 28px;
     gap: 16px;
   }
 
