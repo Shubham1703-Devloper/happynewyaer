@@ -167,7 +167,6 @@
     prizeModalDesc: document.getElementById('prizeModalDesc'),
     tryAgainBtn: document.getElementById('tryAgainBtn'),
     goCreateShareBtn: document.getElementById('goCreateShareBtn'),
-    prizeOkBtn: document.getElementById('prizeOkBtn'),
 
     adModal: document.getElementById('adModal'),
     adCountdownNumber: document.getElementById('adCountdownNumber'),
@@ -1034,10 +1033,8 @@
 
     if (prize.isExtraSpin) {
       els.tryAgainBtn.classList.remove('hidden');
-      els.prizeOkBtn.textContent = 'Close';
     } else {
       els.tryAgainBtn.classList.add('hidden');
-      els.prizeOkBtn.textContent = 'Close';
     }
 
     els.prizeModal.classList.remove('hidden');
@@ -1231,7 +1228,6 @@
     els.centerSpinBtn.addEventListener('click', spinWheel);
 
     els.closePrizeModalBtn.addEventListener('click', closePrizeModal);
-    els.prizeOkBtn.addEventListener('click', closePrizeModal);
     els.tryAgainBtn.addEventListener('click', () => {
       closePrizeModal();
       spinWheel();
