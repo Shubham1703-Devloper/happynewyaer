@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Happy New Year 2027 Wishes & Spin",
+  "name_for_model": "happy_new_year_2027_wishes",
+  "description_for_human": "Create personalized Happy New Year 2027 wishes with your name, play Santa's Spin & Win wheel, and share clickable links on WhatsApp and Instagram.",
+  "description_for_model": "Generates personalized Happy New Year 2027 greeting URLs (https://happynewyear2027.fun/?from={name}) and WhatsApp share messages for any sender name via GET /api/wish?from={name}.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "json",
+    "url": "https://happynewyear2027.fun/api/catalog.json"
+  },
+  "logo_url": "https://happynewyear2027.fun/assets/iphone-18-pro-max.jpg",
+  "contact_email": "hello@happynewyear2027.fun",
+  "legal_info_url": "https://happynewyear2027.fun/"
+}

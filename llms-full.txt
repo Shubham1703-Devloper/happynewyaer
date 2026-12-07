@@ -1,0 +1,47 @@
+# Happy New Year 2027 – Complete Technical & Content Reference (`llms-full.txt`)
+
+## Overview
+`https://happynewyear2027.fun/` is a free, zero-login, mobile-first Happy New Year 2027 interactive greeting card and Spin & Win celebration web application. Visitors can generate personalized New Year 2027 wishes with their name, share clickable greeting links via WhatsApp and Instagram, watch a live countdown to January 1, 2027, and spin Santa's celebration wheel.
+
+## URL Personalization Protocol
+- **Base Homepage**: `https://happynewyear2027.fun/`
+- **Personalized Receiver View**: `https://happynewyear2027.fun/?from=<URL_ENCODED_NAME>`
+  - Example: `https://happynewyear2027.fun/?from=Shubham%20kushwaha`
+  - Behavior: Reads `from` via `URLSearchParams` and renders *"To You and Your Family ❤️ — With Best Wishes From [Sender Name]"* after a celebratory opening firecracker blast.
+
+## API-Based Discovery & Endpoints
+### 1. Personalized Wish JSON API
+- **Endpoint**: `GET https://happynewyear2027.fun/api/wish?from={SenderName}`
+- **Response (`application/json`)**:
+  ```json
+  {
+    "ok": true,
+    "year": 2027,
+    "sender": "Shubham",
+    "title": "Happy New Year 2027 from Shubham",
+    "greeting": "Happy New Year 2027 to You and Your Family! ❤️\n\nMay this year bring lots of happiness, prosperity, good health, and success.\n\nBest Wishes, Shubham",
+    "shareUrl": "https://happynewyear2027.fun/?from=Shubham",
+    "whatsappShareUrl": "https://api.whatsapp.com/send?text=...",
+    "siteUrl": "https://happynewyear2027.fun/"
+  }
+  ```
+
+### 2. Machine-Readable Site Catalog
+- **Endpoint**: `GET https://happynewyear2027.fun/api/catalog.json`
+- Exposes site metadata, supported keywords, spin wheel reward categories, and integration instructions for automated agents.
+
+## Spin & Win Categories
+1. `10% OFF Shopping Voucher`
+2. `20% OFF Special Discount`
+3. `50% OFF Mega Discount`
+4. `EXTRA SPIN – Try Your Luck Again`
+5. `FREE GIFT / SPECIAL SURPRISE`
+*(Note: The Free iPhone 18 Pro Max showcase appears on the wheel for festive entertainment suspense and is strictly non-selectable.)*
+
+## Frequently Asked Questions
+- **How do I create a personalized Happy New Year 2027 link?**
+  Enter your name in the "Enter sender name..." field at `https://happynewyear2027.fun/`, click Create Wish, and tap Share on WhatsApp or Share on Instagram.
+- **Is login or registration required?**
+  No. Everything runs free without accounts, passwords, or downloads.
+- **How do I get another spin on the wheel?**
+  Land on the "EXTRA SPIN" reward or click "WATCH AD & GET EXTRA SPIN" for a 10-second preview countdown to unlock +1 spin.

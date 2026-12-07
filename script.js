@@ -1257,7 +1257,9 @@
     });
 
     els.prizeModal.addEventListener('click', (e) => {
-      if (e.target === els.prizeModal) closePrizeModal();
+      if (e.target === els.prizeModal || e.target.closest('#closePrizeModalBtn')) {
+        closePrizeModal();
+      }
     });
 
     els.watchAdBtn.addEventListener('click', openDemoAdModal);

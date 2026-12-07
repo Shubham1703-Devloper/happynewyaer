@@ -1,0 +1,16 @@
+{
+  "name": "Happy New Year 2027 – Spin & Win",
+  "short_name": "New Year 2027",
+  "description": "Create personalized Happy New Year 2027 wishes with your name, launch fireworks, play Santa's Spin & Win game, and share on WhatsApp & Instagram.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#040612",
+  "theme_color": "#070b1e",
+  "icons": [
+    {
+      "src": "/assets/iphone-18-pro-max.jpg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg"
+    }
+  ]
+}

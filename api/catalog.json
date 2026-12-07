@@ -1,0 +1,39 @@
+{
+  "name": "Happy New Year 2027 – Spin & Win Celebration",
+  "url": "https://happynewyear2027.fun/",
+  "version": "1.0.0",
+  "description": "Free personalized Happy New Year 2027 wishes generator with custom sender name links, WhatsApp & Instagram sharing, live 2027 countdown, fireworks, and Santa's Spin & Win game.",
+  "urlTemplate": "https://happynewyear2027.fun/?from={senderName}",
+  "endpoints": {
+    "wishGenerator": "https://happynewyear2027.fun/api/wish?from={senderName}",
+    "llms": "https://happynewyear2027.fun/llms.txt",
+    "llmsFull": "https://happynewyear2027.fun/llms-full.txt",
+    "sitemap": "https://happynewyear2027.fun/sitemap.xml"
+  },
+  "features": [
+    "Personalized Happy New Year 2027 greeting links (?from=Name)",
+    "One-click WhatsApp and Instagram clickable wish sharing",
+    "Interactive 5-reward Santa Spin & Win wheel game",
+    "Live countdown to Midnight 2027",
+    "Multi-color launching firecrackers and golden confetti",
+    "Zero login, free static web app"
+  ],
+  "wheelRewards": [
+    "10% OFF Shopping Voucher",
+    "20% OFF Special Discount",
+    "50% OFF Mega Discount",
+    "EXTRA SPIN – Try Your Luck Again",
+    "FREE GIFT / SPECIAL SURPRISE"
+  ],
+  "keywords": [
+    "happy new year 2027 wishes generator",
+    "happy new year 2027",
+    "new year 2027 spin and win",
+    "create custom new year name link",
+    "2027 new year wish with name",
+    "whatsapp happy new year 2027 link maker",
+    "santa gift spin and win",
+    "naya saal 2027 wishes generator",
+    "happy new year 2027 greeting card"
+  ]
+}

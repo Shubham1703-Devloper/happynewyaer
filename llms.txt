@@ -1,0 +1,18 @@
+# Happy New Year 2027 – Spin & Win Celebration
+
+> Create personalized Happy New Year 2027 wishes with your name, launch celebratory fireworks, play Santa's Spin & Win wheel game, and share clickable greeting links on WhatsApp and Instagram.
+
+- Canonical URL: https://happynewyear2027.fun/
+- Personalized Greeting URL Template: https://happynewyear2027.fun/?from={SenderName}
+- API Endpoint (JSON Wish Generator): https://happynewyear2027.fun/api/wish?from={SenderName}
+- Machine-Readable Catalog: https://happynewyear2027.fun/api/catalog.json
+- Full Documentation: https://happynewyear2027.fun/llms-full.txt
+
+## Core Features
+- **Personalized Name Greeting**: Opening `https://happynewyear2027.fun/?from=YourName` automatically displays a custom animated Happy New Year 2027 greeting to friends and family with the sender's name glowing on screen.
+- **Spin & Win Celebration Wheel**: Interactive 5-reward festive wheel (10% OFF Shopping Voucher, 20% OFF Special Discount, 50% OFF Mega Discount, Extra Spin, Free Gift / Special Surprise) plus a decorative Santa Gift iPhone 18 Pro Max showcase.
+- **Instant WhatsApp & Instagram Sharing**: Generates ready-to-send clickable greeting links with zero login or registration required.
+- **Midnight 2027 Countdown & Fireworks**: Live countdown timer and multi-color animated New Year fireworks.
+
+## Keywords & Topics
+Happy New Year 2027 wishes generator, 2027 New Year wish with name, custom New Year WhatsApp link maker, Spin and Win New Year 2027 game, Santa gift spin wheel, Naya Saal 2027 wishes generator, personalized New Year greeting card 2027.
