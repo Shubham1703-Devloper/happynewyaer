@@ -450,13 +450,11 @@
     </div>
   </div>
 
-  <!-- Full-Screen Interstitial / Rewarded Ad Overlay -->
-  <div id="adModal" class="modal-overlay ad-fullscreen-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="adModalTitle">
+  <!-- Full-Screen Rewarded Ad Overlay (Renders Monetag Ad Natively) -->
+  <div id="adModal" class="modal-overlay ad-fullscreen-overlay hidden" role="dialog" aria-modal="true" aria-label="Rewarded Advertisement">
     <div class="ad-fullscreen-shell">
       <div class="ad-fullscreen-topbar">
         <div class="ad-timer-pill">
-          <span>Sponsored Ad</span>
-          <span aria-hidden="true">•</span>
           <span id="adTopTimerText">Reward in <strong id="adCountdownNumber">10</strong>s</span>
         </div>
         <button
@@ -470,16 +468,8 @@
       </div>
 
       <div class="ad-fullscreen-body">
-        <!-- AD SLOT 5: Full-Screen Interstitial / Adsterra / Monetag Container -->
-        <div id="ad-slot-fullscreen" class="ad-fullscreen-slot">
-          <!-- Paste Adsterra / Monetag Full-Screen or 300x250 Interstitial <script> here -->
-          <div class="ad-animated-scene ad-fullscreen-showcase">
-            <span class="ad-demo-pill">SPONSORED FESTIVE SHOWCASE</span>
-            <span class="ad-scene-emoji">🥂✨🎊</span>
-            <h3 id="adModalTitle" class="ad-fullscreen-title">Happy New Year 2027 Celebration!</h3>
-            <p class="ad-scene-text">Wishing You Joy, Peace, Health &amp; Endless Prosperity in 2027!</p>
-          </div>
-        </div>
+        <!-- AD SLOT 5: Monetag / Adsterra Full-Screen Ad Container (No custom ad UI) -->
+        <div id="ad-slot-fullscreen" class="ad-fullscreen-slot"><!-- Paste Monetag / Adsterra Interstitial or Banner <script> here --></div>
       </div>
 
       <div class="ad-fullscreen-footer">

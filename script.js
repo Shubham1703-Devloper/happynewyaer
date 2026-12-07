@@ -1088,7 +1088,7 @@
         adInterval = null;
         adRewardReady = true;
         els.adTopTimerText.textContent = 'Reward Unlocked ✓';
-        els.adStatusText.textContent = '✅ Showcase Completed! Tap × or Claim to get +1 Extra Spin.';
+        els.adStatusText.textContent = '✅ Reward Unlocked! Tap × or Claim to get +1 Extra Spin.';
         els.claimAdSpinBtn.classList.remove('hidden');
         els.closeAdModalBtn.classList.remove('hidden');
         audio.playWinFanfare(true);
