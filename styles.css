@@ -1410,6 +1410,113 @@ body.intro-pending .site-footer {
   transition: width 0.35s linear;
 }
 
+/* Full-Screen Rewarded Ad Overlay */
+.ad-fullscreen-overlay {
+  padding: 0;
+  z-index: 90;
+  background: radial-gradient(circle at 50% 35%, #131c42 0%, #050816 70%, #02030a 100%);
+}
+
+.ad-fullscreen-shell {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 18px 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.ad-fullscreen-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.ad-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 215, 0, 0.32);
+  color: var(--gold-light);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.ad-fullscreen-close {
+  position: static;
+  flex-shrink: 0;
+  background: rgba(255, 215, 0, 0.16);
+  border-color: rgba(255, 215, 0, 0.6);
+  animation: popIn 0.28s ease-out both;
+}
+
+.ad-fullscreen-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 0;
+  min-height: 0;
+}
+
+.ad-fullscreen-slot {
+  width: 100%;
+  max-width: 720px;
+  min-height: min(56vh, 420px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, rgba(255, 215, 0, 0.12), rgba(11, 17, 42, 0.92));
+  border: 1px solid rgba(255, 215, 0, 0.38);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(255, 215, 0, 0.18);
+  text-align: center;
+}
+
+.ad-fullscreen-showcase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.ad-fullscreen-showcase .ad-scene-emoji {
+  font-size: clamp(2.8rem, 7vw, 4.2rem);
+}
+
+.ad-fullscreen-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 4vw, 2.2rem);
+  color: var(--gold);
+  text-shadow: 0 0 18px rgba(255, 215, 0, 0.38);
+}
+
+.ad-fullscreen-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.ad-fullscreen-footer .ad-progress-track {
+  max-width: 520px;
+}
+
+.ad-fullscreen-footer .modal-desc {
+  margin: 0;
+}
+
 /* Toast Notification */
 .toast {
   position: fixed;

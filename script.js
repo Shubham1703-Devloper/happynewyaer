@@ -170,11 +170,12 @@
 
     adModal: document.getElementById('adModal'),
     adCountdownNumber: document.getElementById('adCountdownNumber'),
+    adTopTimerText: document.getElementById('adTopTimerText'),
     adWaitSeconds: document.getElementById('adWaitSeconds'),
     adProgressBar: document.getElementById('adProgressBar'),
     adStatusText: document.getElementById('adStatusText'),
     claimAdSpinBtn: document.getElementById('claimAdSpinBtn'),
-    cancelAdBtn: document.getElementById('cancelAdBtn'),
+    closeAdModalBtn: document.getElementById('closeAdModalBtn'),
 
     toast: document.getElementById('toast'),
   };
@@ -1048,6 +1049,7 @@
      Simulated 10-Second Demo Ad Experience
      ------------------------------------------------------------------------ */
   let adInterval = null;
+  let adRewardReady = false;
 
   function openDemoAdModal() {
     if (wheelState.isSpinning) {
@@ -1061,20 +1063,21 @@
 
     clearInterval(adInterval);
     let remaining = 10;
+    adRewardReady = false;
 
-    els.adCountdownNumber.textContent = '10';
-    els.adWaitSeconds.textContent = '10';
+    els.adTopTimerText.innerHTML = 'Reward in <strong id="adCountdownNumber">10</strong>s';
     els.adProgressBar.style.width = '0%';
     els.adStatusText.innerHTML =
       'Please wait <strong id="adWaitSeconds">10</strong> seconds to unlock your +1 Extra Spin...';
     els.claimAdSpinBtn.classList.add('hidden');
-    els.cancelAdBtn.classList.remove('hidden');
+    els.closeAdModalBtn.classList.add('hidden');
     els.adModal.classList.remove('hidden');
 
     adInterval = setInterval(() => {
       remaining -= 1;
       const pct = ((10 - remaining) / 10) * 100;
-      els.adCountdownNumber.textContent = String(Math.max(0, remaining));
+      const countEl = document.getElementById('adCountdownNumber');
+      if (countEl) countEl.textContent = String(Math.max(0, remaining));
       els.adProgressBar.style.width = `${pct}%`;
 
       const waitEl = document.getElementById('adWaitSeconds');
@@ -1083,9 +1086,11 @@
       if (remaining <= 0) {
         clearInterval(adInterval);
         adInterval = null;
-        els.adStatusText.textContent = '✅ Showcase Completed! Your +1 Extra Spin is ready.';
+        adRewardReady = true;
+        els.adTopTimerText.textContent = 'Reward Unlocked ✓';
+        els.adStatusText.textContent = '✅ Showcase Completed! Tap × or Claim to get +1 Extra Spin.';
         els.claimAdSpinBtn.classList.remove('hidden');
-        els.cancelAdBtn.classList.add('hidden');
+        els.closeAdModalBtn.classList.remove('hidden');
         audio.playWinFanfare(true);
       }
     }, 1000);
@@ -1095,6 +1100,14 @@
     clearInterval(adInterval);
     adInterval = null;
     els.adModal.classList.add('hidden');
+  }
+
+  function handleAdCloseClick() {
+    if (adRewardReady) {
+      claimDemoAdSpin();
+    } else {
+      closeDemoAdModal();
+    }
   }
 
   function claimDemoAdSpin() {
@@ -1259,7 +1272,7 @@
     });
 
     els.watchAdBtn.addEventListener('click', openDemoAdModal);
-    els.cancelAdBtn.addEventListener('click', closeDemoAdModal);
+    els.closeAdModalBtn.addEventListener('click', handleAdCloseClick);
     els.claimAdSpinBtn.addEventListener('click', claimDemoAdSpin);
 
     els.generateWishBtn.addEventListener('click', handleGenerateWish);
@@ -1284,7 +1297,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closePrizeModal();
-        closeDemoAdModal();
+        if (adRewardReady) closeDemoAdModal();
       }
     });
   }

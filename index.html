@@ -466,33 +466,47 @@
     </div>
   </div>
 
-  <!-- Simulated 10-Second Demo Ad Modal -->
-  <div id="adModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="adModalTitle">
-    <div class="modal-card modal-ad">
-      <div class="ad-demo-pill">SPONSORED FESTIVE PREVIEW • 10 SEC</div>
-      <h3 id="adModalTitle" class="modal-title">🎆 Welcome 2027 Festive Showcase</h3>
-      <div class="ad-stage">
-        <div class="ad-animated-scene">
-          <span class="ad-scene-emoji">🥂✨🎊</span>
-          <p class="ad-scene-text">Wishing You Joy, Peace &amp; Prosperity in 2027!</p>
+  <!-- Full-Screen Interstitial / Rewarded Ad Overlay -->
+  <div id="adModal" class="modal-overlay ad-fullscreen-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="adModalTitle">
+    <div class="ad-fullscreen-shell">
+      <div class="ad-fullscreen-topbar">
+        <div class="ad-timer-pill">
+          <span>Sponsored Ad</span>
+          <span aria-hidden="true">•</span>
+          <span id="adTopTimerText">Reward in <strong id="adCountdownNumber">10</strong>s</span>
         </div>
-        <div class="ad-countdown-ring">
-          <span id="adCountdownNumber">10</span>
-          <small>sec</small>
+        <button
+          id="closeAdModalBtn"
+          type="button"
+          class="modal-close ad-fullscreen-close hidden"
+          aria-label="Close ad"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="ad-fullscreen-body">
+        <!-- AD SLOT 5: Full-Screen Interstitial / Adsterra / Monetag Container -->
+        <div id="ad-slot-fullscreen" class="ad-fullscreen-slot">
+          <!-- Paste Adsterra / Monetag Full-Screen or 300x250 Interstitial <script> here -->
+          <div class="ad-animated-scene ad-fullscreen-showcase">
+            <span class="ad-demo-pill">SPONSORED FESTIVE SHOWCASE</span>
+            <span class="ad-scene-emoji">🥂✨🎊</span>
+            <h3 id="adModalTitle" class="ad-fullscreen-title">Happy New Year 2027 Celebration!</h3>
+            <p class="ad-scene-text">Wishing You Joy, Peace, Health &amp; Endless Prosperity in 2027!</p>
+          </div>
         </div>
+      </div>
+
+      <div class="ad-fullscreen-footer">
         <div class="ad-progress-track" aria-hidden="true">
           <div id="adProgressBar" class="ad-progress-fill"></div>
         </div>
-      </div>
-      <p id="adStatusText" class="modal-desc">
-        Please wait <strong id="adWaitSeconds">10</strong> seconds to unlock your +1 Extra Spin...
-      </p>
-      <div class="modal-actions">
-        <button id="claimAdSpinBtn" type="button" class="btn btn-primary btn-glow hidden">
+        <p id="adStatusText" class="modal-desc">
+          Please wait <strong id="adWaitSeconds">10</strong> seconds to unlock your +1 Extra Spin...
+        </p>
+        <button id="claimAdSpinBtn" type="button" class="btn btn-primary btn-large btn-glow hidden">
           🎁 CLAIM +1 EXTRA SPIN
-        </button>
-        <button id="cancelAdBtn" type="button" class="btn btn-secondary btn-small">
-          Cancel
         </button>
       </div>
     </div>
