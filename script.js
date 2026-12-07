@@ -186,9 +186,11 @@
     goCreateShareBtn: document.getElementById('goCreateShareBtn'),
 
     adModal: document.getElementById('adModal'),
+    adUnlockIcon: document.getElementById('adUnlockIcon'),
+    adCountdownRing: document.getElementById('adCountdownRing'),
     adCountdownNumber: document.getElementById('adCountdownNumber'),
     adTopTimerText: document.getElementById('adTopTimerText'),
-    adWaitSeconds: document.getElementById('adWaitSeconds'),
+    adModalTitle: document.getElementById('adModalTitle'),
     adProgressBar: document.getElementById('adProgressBar'),
     adStatusText: document.getElementById('adStatusText'),
     claimAdSpinBtn: document.getElementById('claimAdSpinBtn'),
@@ -1065,8 +1067,42 @@
   /* ------------------------------------------------------------------------
      Simulated 10-Second Demo Ad Experience
      ------------------------------------------------------------------------ */
+  const AD_DURATION_MS = 10000;
   let adInterval = null;
+  let adUnlockAt = 0;
   let adRewardReady = false;
+
+  function syncAdCountdown() {
+    if (els.adModal.classList.contains('hidden')) return;
+
+    const remainingMs = Math.max(0, adUnlockAt - Date.now());
+    const remainingSec = Math.ceil(remainingMs / 1000);
+    const pct = Math.min(100, ((AD_DURATION_MS - remainingMs) / AD_DURATION_MS) * 100);
+
+    els.adCountdownNumber.textContent = String(remainingSec);
+    els.adProgressBar.style.width = `${pct}%`;
+
+    if (remainingMs <= 0) {
+      clearInterval(adInterval);
+      adInterval = null;
+      if (!adRewardReady) {
+        adRewardReady = true;
+        els.adCountdownRing.classList.add('hidden');
+        els.adUnlockIcon.classList.remove('hidden');
+        els.adTopTimerText.textContent = 'Reward Unlocked ✓';
+        els.adModalTitle.textContent = 'Extra Spin Unlocked!';
+        els.adStatusText.textContent = 'Welcome back! Tap below to claim your +1 Extra Spin.';
+        els.claimAdSpinBtn.classList.remove('hidden');
+        els.closeAdModalBtn.classList.remove('hidden');
+        audio.playWinFanfare(true);
+      }
+      return;
+    }
+
+    els.adTopTimerText.textContent = `Ad Opened • ${remainingSec}s Remaining`;
+    els.adStatusText.innerHTML =
+      `Ad opened in a new tab—return after <strong id="adWaitSeconds">${remainingSec}</strong>s to claim your +1 Extra Spin!`;
+  }
 
   function openDemoAdModal() {
     if (wheelState.isSpinning) {
@@ -1080,38 +1116,18 @@
     triggerExtraSpinVignette();
 
     clearInterval(adInterval);
-    let remaining = 10;
+    adUnlockAt = Date.now() + AD_DURATION_MS;
     adRewardReady = false;
 
-    els.adTopTimerText.innerHTML = 'Reward in <strong id="adCountdownNumber">10</strong>s';
-    els.adProgressBar.style.width = '0%';
-    els.adStatusText.innerHTML =
-      'Please wait <strong id="adWaitSeconds">10</strong> seconds to unlock your +1 Extra Spin...';
+    els.adUnlockIcon.classList.add('hidden');
+    els.adCountdownRing.classList.remove('hidden');
+    els.adModalTitle.textContent = 'Unlocking +1 Extra Spin';
     els.claimAdSpinBtn.classList.add('hidden');
     els.closeAdModalBtn.classList.add('hidden');
     els.adModal.classList.remove('hidden');
 
-    adInterval = setInterval(() => {
-      remaining -= 1;
-      const pct = ((10 - remaining) / 10) * 100;
-      const countEl = document.getElementById('adCountdownNumber');
-      if (countEl) countEl.textContent = String(Math.max(0, remaining));
-      els.adProgressBar.style.width = `${pct}%`;
-
-      const waitEl = document.getElementById('adWaitSeconds');
-      if (waitEl) waitEl.textContent = String(Math.max(0, remaining));
-
-      if (remaining <= 0) {
-        clearInterval(adInterval);
-        adInterval = null;
-        adRewardReady = true;
-        els.adTopTimerText.textContent = 'Reward Unlocked ✓';
-        els.adStatusText.textContent = '✅ Reward Unlocked! Tap × or Claim to get +1 Extra Spin.';
-        els.claimAdSpinBtn.classList.remove('hidden');
-        els.closeAdModalBtn.classList.remove('hidden');
-        audio.playWinFanfare(true);
-      }
-    }, 1000);
+    syncAdCountdown();
+    adInterval = setInterval(syncAdCountdown, 250);
   }
 
   function closeDemoAdModal() {
@@ -1311,6 +1327,11 @@
     });
     els.whatsappShareBtn.addEventListener('click', handleWhatsAppShare);
     els.instagramShareBtn.addEventListener('click', handleInstagramShare);
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) syncAdCountdown();
+    });
+    window.addEventListener('focus', syncAdCountdown);
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {

@@ -450,35 +450,31 @@
     </div>
   </div>
 
-  <!-- Full-Screen Rewarded Ad Overlay (Renders Monetag Ad Natively) -->
-  <div id="adModal" class="modal-overlay ad-fullscreen-overlay hidden" role="dialog" aria-modal="true" aria-label="Rewarded Advertisement">
-    <div class="ad-fullscreen-shell">
-      <div class="ad-fullscreen-topbar">
-        <div class="ad-timer-pill">
-          <span id="adTopTimerText">Reward in <strong id="adCountdownNumber">10</strong>s</span>
-        </div>
-        <button
-          id="closeAdModalBtn"
-          type="button"
-          class="modal-close ad-fullscreen-close hidden"
-          aria-label="Close ad"
-        >
-          &times;
-        </button>
+  <!-- Reward Unlock Modal (Syncs automatically when user returns from Ad tab) -->
+  <div id="adModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="adModalTitle">
+    <div class="modal-card modal-reward-unlock">
+      <button
+        id="closeAdModalBtn"
+        type="button"
+        class="modal-close hidden"
+        aria-label="Close reward popup"
+      >
+        &times;
+      </button>
+      <div id="adUnlockIcon" class="modal-emoji hidden">🎁</div>
+      <div id="adCountdownRing" class="ad-countdown-ring">
+        <span id="adCountdownNumber">10</span>
+        <small>sec</small>
       </div>
-
-      <div class="ad-fullscreen-body">
-        <!-- AD SLOT 5: Monetag / Adsterra Full-Screen Ad Container (No custom ad UI) -->
-        <div id="ad-slot-fullscreen" class="ad-fullscreen-slot"><!-- Paste Monetag / Adsterra Interstitial or Banner <script> here --></div>
+      <span id="adTopTimerText" class="modal-tag">Ad Opened • 10s Remaining</span>
+      <h3 id="adModalTitle" class="modal-title">Unlocking +1 Extra Spin</h3>
+      <div class="ad-progress-track" aria-hidden="true">
+        <div id="adProgressBar" class="ad-progress-fill"></div>
       </div>
-
-      <div class="ad-fullscreen-footer">
-        <div class="ad-progress-track" aria-hidden="true">
-          <div id="adProgressBar" class="ad-progress-fill"></div>
-        </div>
-        <p id="adStatusText" class="modal-desc">
-          Please wait <strong id="adWaitSeconds">10</strong> seconds to unlock your +1 Extra Spin...
-        </p>
+      <p id="adStatusText" class="modal-desc">
+        Ad opened in a new tab—stay there for <strong id="adWaitSeconds">10</strong> seconds, then return here to claim your +1 Extra Spin!
+      </p>
+      <div class="modal-actions">
         <button id="claimAdSpinBtn" type="button" class="btn btn-primary btn-large btn-glow hidden">
           🎁 CLAIM +1 EXTRA SPIN
         </button>
