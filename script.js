@@ -152,9 +152,7 @@
     generateWishBtn: document.getElementById('generateWishBtn'),
     nameError: document.getElementById('nameError'),
     generatedWishCard: document.getElementById('generatedWishCard'),
-    generatedWishImage: document.getElementById('generatedWishImage'),
     generatedWishText: document.getElementById('generatedWishText'),
-    shareImageBtn: document.getElementById('shareImageBtn'),
     shareUrlPreview: document.getElementById('shareUrlPreview'),
     whatsappShareBtn: document.getElementById('whatsappShareBtn'),
     instagramShareBtn: document.getElementById('instagramShareBtn'),
@@ -1312,16 +1310,6 @@
     return canvas;
   }
 
-  function renderWishImagePreview(name) {
-    try {
-      const canvas = buildWishImageCanvas(name);
-      els.generatedWishImage.src = canvas.toDataURL('image/png');
-      els.generatedWishImage.classList.remove('hidden');
-    } catch (_) {
-      // Ignore canvas export errors
-    }
-  }
-
   function generateWishImageFile(name) {
     return new Promise((resolve) => {
       try {
@@ -1366,7 +1354,6 @@
   function renderWishCard(name) {
     els.generatedWishText.textContent = buildWishText(name);
     els.generatedWishCard.classList.remove('hidden');
-    renderWishImagePreview(name);
   }
 
   function buildWhatsAppMessage(name) {
@@ -1489,43 +1476,6 @@
     showToast(`Opening Instagram—share your link from ${name}!`);
   }
 
-  async function handleShareImage() {
-    const name = requireUserName();
-    if (!name) return;
-
-    renderWishCard(name);
-    const personalUrl = buildPersonalizedShareUrl(name);
-    const message = buildWhatsAppMessage(name);
-    const imageFile = await generateWishImageFile(name);
-
-    if (imageFile && navigator.share && navigator.canShare && navigator.canShare({ files: [imageFile] })) {
-      try {
-        await navigator.share({
-          files: [imageFile],
-          title: `🎉 Happy New Year 2027 from ${name}`,
-          text: message,
-          url: personalUrl,
-        });
-        return;
-      } catch (err) {
-        if (err && err.name === 'AbortError') return;
-      }
-    }
-
-    // Desktop fallback: download the generated personalized PNG card
-    if (imageFile) {
-      const dlUrl = URL.createObjectURL(imageFile);
-      const a = document.createElement('a');
-      a.href = dlUrl;
-      a.download = imageFile.name;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(dlUrl), 1000);
-      showToast('🎉 Personalized Happy New Year 2027 image saved!');
-    }
-  }
-
   /* ------------------------------------------------------------------------
      Event Wiring & Boot
      ------------------------------------------------------------------------ */
@@ -1586,7 +1536,6 @@
     });
     els.whatsappShareBtn.addEventListener('click', handleWhatsAppShare);
     els.instagramShareBtn.addEventListener('click', handleInstagramShare);
-    els.shareImageBtn.addEventListener('click', handleShareImage);
 
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) syncAdCountdown();

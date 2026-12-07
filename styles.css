@@ -1082,19 +1082,8 @@ body.intro-pending .ad-rail {
   margin-bottom: 10px;
 }
 
-.wish-card-image {
-  display: block;
-  width: 100%;
-  max-width: 360px;
-  height: auto;
-  margin: 0 auto 14px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 215, 0, 0.45);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-}
-
 .wish-card-body {
-  margin: 0 0 18px;
+  margin: 0;
   white-space: pre-line;
   font-size: 1.04rem;
   color: #fff;
