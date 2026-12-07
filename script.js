@@ -11,6 +11,7 @@
 
   const STORAGE_KEYS = {
     spins: 'hny2027_spins_remaining',
+    freeSpinUsed: 'hny2027_free_spin_used',
     lastPrize: 'hny2027_last_prize',
     senderDraft: 'hny2027_sender_name',
   };
@@ -736,13 +737,11 @@
 
   function loadSpinState() {
     try {
-      const savedSpins = localStorage.getItem(STORAGE_KEYS.spins);
-      if (savedSpins !== null) {
-        const parsed = parseInt(savedSpins, 10);
-        if (!Number.isNaN(parsed) && parsed >= 0) {
-          wheelState.spinsLeft = parsed;
-        }
-      }
+      // Clear any legacy reserve spin count so spins never stack across visits
+      localStorage.removeItem(STORAGE_KEYS.spins);
+      const freeUsed = localStorage.getItem(STORAGE_KEYS.freeSpinUsed) === '1';
+      wheelState.spinsLeft = freeUsed ? 0 : 1;
+
       const savedPrize = localStorage.getItem(STORAGE_KEYS.lastPrize);
       if (savedPrize) {
         wheelState.lastPrize = savedPrize;
@@ -755,7 +754,9 @@
 
   function saveSpinState() {
     try {
-      localStorage.setItem(STORAGE_KEYS.spins, String(wheelState.spinsLeft));
+      // Never persist reserve spins; only track that the initial free spin was used
+      localStorage.removeItem(STORAGE_KEYS.spins);
+      localStorage.setItem(STORAGE_KEYS.freeSpinUsed, '1');
       localStorage.setItem(STORAGE_KEYS.lastPrize, wheelState.lastPrize);
     } catch (_) {
       // Ignore storage errors
@@ -966,8 +967,9 @@
       return;
     }
 
-    wheelState.spinsLeft -= 1;
+    wheelState.spinsLeft = 0;
     wheelState.isSpinning = true;
+    saveSpinState();
     renderSpinStatus();
 
     // Pick winner strictly from the 5 selectable reward categories (never iPhone)
@@ -990,7 +992,7 @@
     const verifiedLanding = getSliceAtRotation(targetRot);
     if (!verifiedLanding.selectable || verifiedLanding.id !== winner.id) {
       // Should never occur, but keeps invariant ironclad
-      wheelState.spinsLeft += 1;
+      wheelState.spinsLeft = 1;
       wheelState.isSpinning = false;
       renderSpinStatus();
       return;
@@ -1028,8 +1030,11 @@
     wheelState.isSpinning = false;
     wheelState.lastPrize = winner.fullTitle;
 
+    // Never stack > 1 spin; Extra Spin grants 1 active try in memory only (0 if user leaves)
     if (winner.isExtraSpin) {
-      wheelState.spinsLeft += 1;
+      wheelState.spinsLeft = 1;
+    } else {
+      wheelState.spinsLeft = 0;
     }
 
     saveSpinState();
@@ -1110,6 +1115,12 @@
       return;
     }
 
+    if (wheelState.spinsLeft >= 1) {
+      showToast('You already have 1 spin ready—click SPIN NOW!');
+      els.spinNowBtn.focus();
+      return;
+    }
+
     if (AD_CONFIG.directLinkUrl) {
       window.open(AD_CONFIG.directLinkUrl, '_blank', 'noopener,noreferrer');
     }
@@ -1145,13 +1156,11 @@
   }
 
   function claimDemoAdSpin() {
-    wheelState.spinsLeft += 1;
-    saveSpinState();
-    renderSpinStatus();
+    // Do not reserve/stack spins: grant 1 spin and immediately spin the wheel
+    wheelState.spinsLeft = 1;
     closeDemoAdModal();
-    celebrationBg.burstCelebration();
-    showToast('🎉 +1 Extra Spin unlocked! Good luck!');
     document.getElementById('spin-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    spinWheel();
   }
 
   /* ------------------------------------------------------------------------

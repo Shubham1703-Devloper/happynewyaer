@@ -1644,7 +1644,7 @@ body.intro-pending .ad-rail {
    ========================================================================== */
 @media (max-width: 639px) {
   .page-wrapper {
-    padding: 12px 12px 28px;
+    padding: 68px 12px 28px;
     gap: 16px;
   }
 
