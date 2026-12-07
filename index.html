@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 – Spin &amp; Win Celebration</title>
+  <meta
+    name="description"
+    content="Celebrate Happy New Year 2027! Spin the festive reward wheel, create your personalized New Year wish, and share happiness on WhatsApp."
+  />
+  <meta property="og:title" content="🎉 Happy New Year 2027 – Spin &amp; Win Celebration" />
+  <meta
+    property="og:description"
+    content="Open your special New Year 2027 greeting, play the fun Spin &amp; Win game, and share personalized wishes on WhatsApp!"
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#070b1e" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- ========================================================================
+       MONETAG / ADSTERRA HEAD VERIFICATION & MULTITAG SLOT
+       Paste Monetag <meta name="monetag" ...> or Multitag <script> below
+       ======================================================================== -->
+</head>
+<body class="intro-pending">
+  <noscript><style>.intro-pending .page-wrapper,.intro-pending .site-footer{opacity:1!important;transform:none!important;pointer-events:auto!important;}</style></noscript>
+  <!-- Full-screen Canvas for Stars, Fireworks & Falling Golden Confetti -->
+  <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
+
+  <main class="page-wrapper">
+    <!-- AD SLOT 1: Top Leaderboard Banner (728x90 Desktop / 320x50 Mobile) -->
+    <aside id="ad-slot-top-banner" class="ad-slot ad-slot-leaderboard" aria-label="Advertisement">
+      <span class="ad-slot-label">Advertisement</span>
+      <div class="ad-slot-inner">
+        <!-- Paste Adsterra 728x90 / 320x50 or Monetag Banner <script> here -->
+        <span class="ad-slot-hint">Adsterra / Monetag Banner Slot (728×90 • 320×50)</span>
+      </div>
+    </aside>
+
+    <!-- 1. Compact Welcome Screen (Fits cleanly in first viewport) -->
+    <section id="welcome" class="hero-section section-card">
+      <!-- Personalized Receiver Greeting (shown automatically when ?from= exists) -->
+      <div id="personalizedHeroBanner" class="personalized-banner hidden" role="status" aria-live="polite">
+        <div class="sender-ribbon">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8L12 3z"/></svg>
+          <span>Special New Year Surprise</span>
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8L12 3z"/></svg>
+        </div>
+        <h1 class="hero-title">
+          <svg class="hero-spark-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></svg>
+          <span class="shimmer-text">HAPPY NEW YEAR 2027</span>
+          <svg class="hero-spark-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></svg>
+        </h1>
+        <p class="receiver-subline">To You and Your Family ❤️</p>
+        <p class="sender-callout">
+          With Best Wishes From
+          <span id="senderNameHighlight" class="sender-name-glow"></span>
+        </p>
+        <p id="senderQuickBadge" class="sender-badge"></p>
+      </div>
+
+      <!-- Default General Greeting (shown when no ?from= param) -->
+      <div id="defaultHeroBanner" class="default-banner">
+        <div class="sender-ribbon">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8L12 3z"/></svg>
+          <span>Welcome to the Celebration</span>
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8L12 3z"/></svg>
+        </div>
+        <h1 class="hero-title">
+          <svg class="hero-spark-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></svg>
+          <span class="shimmer-text">HAPPY NEW YEAR 2027</span>
+          <svg class="hero-spark-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></svg>
+        </h1>
+        <p class="hero-subtitle">
+          May 2027 bring happiness, success, love, and endless opportunities to you and your family!
+        </p>
+      </div>
+
+      <!-- Compact Live Countdown to 2027 -->
+      <div class="countdown-box" aria-label="Countdown to New Year 2027">
+        <p id="countdownLabel" class="countdown-label">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>Countdown to Midnight 2027</span>
+        </p>
+        <div id="countdownGrid" class="countdown-grid">
+          <div class="time-cell">
+            <span id="cdDays" class="time-value">00</span>
+            <span class="time-unit">Days</span>
+          </div>
+          <div class="time-cell">
+            <span id="cdHours" class="time-value">00</span>
+            <span class="time-unit">Hours</span>
+          </div>
+          <div class="time-cell">
+            <span id="cdMinutes" class="time-value">00</span>
+            <span class="time-unit">Mins</span>
+          </div>
+          <div class="time-cell">
+            <span id="cdSeconds" class="time-value">00</span>
+            <span class="time-unit">Secs</span>
+          </div>
+        </div>
+        <p id="countdownArrived" class="countdown-arrived hidden">
+          🥂 2027 Has Arrived! Let the Celebration Begin! 🎆
+        </p>
+      </div>
+
+      <!-- Inline Sender Name & Share Box inside Top Card + Spin CTA -->
+      <div id="heroCreateShare" class="hero-share-box">
+        <form id="createShareForm" class="hero-share-form" novalidate>
+          <div class="hero-input-row">
+            <input
+              id="userNameInput"
+              type="text"
+              class="text-input"
+              placeholder="Enter sender name..."
+              aria-label="Enter sender name"
+              maxlength="60"
+              required
+              autocomplete="name"
+            />
+            <button id="generateWishBtn" type="button" class="btn btn-gold-outline">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8L12 3z"/></svg>
+              <span>Create Wish</span>
+            </button>
+          </div>
+          <p id="nameError" class="field-error hidden" role="alert">
+            Please enter your sender name first!
+          </p>
+
+          <!-- Instant Personalized Wish Card -->
+          <div id="generatedWishCard" class="generated-wish-card hidden">
+            <div class="wish-card-spark">Your 2027 Blessing Card</div>
+            <p id="generatedWishText" class="wish-card-body"></p>
+          </div>
+
+          <!-- Clickable Personalized Share Link -->
+          <div class="link-preview-box compact-preview">
+            <span class="preview-label">Your Clickable Share Link:</span>
+            <a id="shareUrlPreview" class="preview-url" href="#" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+
+          <div class="hero-share-actions">
+            <a
+              id="whatsappShareBtn"
+              href="https://api.whatsapp.com/send"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp btn-glow-green"
+            >
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.93 9.93 0 0 0-8.48 15.16L2 22l4.98-1.52A9.94 9.94 0 1 0 12.04 2zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.83 2.04.9 2.19.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.08.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg>
+              <span>Share on WhatsApp</span>
+            </a>
+            <a
+              id="instagramShareBtn"
+              href="https://www.instagram.com/direct/inbox/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-instagram"
+            >
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              <span>Share on Instagram</span>
+            </a>
+          </div>
+        </form>
+
+        <div class="hero-actions">
+          <a href="#spin-section" id="heroSpinCta" class="btn btn-primary btn-large btn-glow">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+            <span>SPIN &amp; WIN SANTA GIFT</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- AD SLOT 2: In-Feed Native Banner (Adsterra Native / Monetag Native) -->
+    <aside id="ad-slot-native" class="ad-slot ad-slot-native" aria-label="Sponsored">
+      <span class="ad-slot-label">Sponsored</span>
+      <div class="ad-slot-inner">
+        <!-- Paste Adsterra Native Banner (<script> + <div id="container-...">) or Monetag Native widget here -->
+        <span class="ad-slot-hint">Adsterra / Monetag Native Ad Slot (Responsive)</span>
+      </div>
+    </aside>
+
+    <!-- 2. Spin & Win Wheel (Directly below Native Ad Slot) -->
+    <section id="spin-section" class="spin-section section-card">
+      <div class="section-header">
+        <span class="section-tag">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/></svg>
+          <span>Santa's 2027 Celebration Gift</span>
+        </span>
+        <h2 class="section-title">Santa Gift – Spin &amp; Win Free iPhone!</h2>
+        <p class="section-desc">
+          Spin Santa's festive wheel for vouchers, surprise gifts, and watch the iPhone 18 Pro Max slow-motion suspense!
+        </p>
+      </div>
+
+      <div class="spin-status-bar">
+        <div class="spin-pill">
+          <svg class="ui-icon text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>
+          <span>Spins Left:</span>
+          <strong id="spinCountDisplay">1</strong>
+        </div>
+        <div class="spin-pill">
+          <svg class="ui-icon text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          <span>Reward:</span>
+          <strong id="lastPrizeDisplay">Spin to reveal!</strong>
+        </div>
+      </div>
+
+      <div class="wheel-layout">
+        <!-- Circular Wheel Column -->
+        <div class="wheel-stage">
+          <div class="wheel-outer-glow">
+            <div class="wheel-pointer" aria-hidden="true">▼</div>
+            <canvas
+              id="wheelCanvas"
+              width="460"
+              height="460"
+              aria-label="Happy New Year 2027 Spin and Win Wheel"
+            ></canvas>
+            <button
+              id="centerSpinBtn"
+              type="button"
+              class="wheel-hub-btn"
+              aria-label="Spin the wheel"
+            >
+              SPIN
+            </button>
+          </div>
+
+          <div class="wheel-controls-row">
+            <button id="spinNowBtn" type="button" class="btn btn-primary btn-large btn-glow">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 3.8"/></svg>
+              <span>SPIN NOW</span>
+            </button>
+            <button id="watchAdBtn" type="button" class="btn btn-gold-outline">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+              <span>WATCH AD &amp; GET EXTRA SPIN</span>
+            </button>
+          </div>
+
+          <div id="noSpinAlert" class="no-spin-alert hidden" role="status" aria-live="polite">
+            <strong>No spins left!</strong> Click <strong>WATCH AD &amp; GET EXTRA SPIN</strong> above to unlock +1 free spin.
+          </div>
+        </div>
+
+        <!-- Decorative iPhone Showcase & Reward List Column -->
+        <aside class="side-showcase">
+          <div class="dream-prize-card">
+            <span class="dream-badge">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18v2H3v-2zm0-2l2-9 4.5 4L12 5l2.5 6L19 7l2 9H3z"/></svg>
+              <span>Santa's Grand Gift</span>
+            </span>
+            <div class="iphone-mockup">
+              <img
+                src="assets/iphone-18-pro-max.jpg"
+                alt="iPhone 18 Pro Max Champagne Gold Edition"
+                class="iphone-real-img"
+              />
+            </div>
+            <h3 class="dream-title">Free iPhone 18 Pro Max</h3>
+            <p class="dream-note">
+              256GB • Champagne Gold Edition — Spin Santa's wheel and test your New Year 2027 luck!
+            </p>
+          </div>
+
+          <div class="rewards-legend">
+            <h3>Wheel Gifts &amp; Rewards</h3>
+            <ul class="reward-list">
+              <li><span class="dot dot-gold"></span> 10% OFF Shopping Voucher</li>
+              <li><span class="dot dot-crimson"></span> 20% OFF Special Discount</li>
+              <li><span class="dot dot-amber"></span> 50% OFF Mega Discount</li>
+              <li><span class="dot dot-emerald"></span> EXTRA SPIN – Try Your Luck Again</li>
+              <li><span class="dot dot-purple"></span> FREE GIFT / SPECIAL SURPRISE</li>
+              <li class="reward-teaser-item">
+                <span class="dot dot-silver"></span>
+                <span>Free iPhone 18 Pro Max – <em>Grand Prize</em></span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- AD SLOT 3: Medium Rectangle (300x250) -->
+          <aside id="ad-slot-rectangle" class="ad-slot ad-slot-rectangle" aria-label="Advertisement">
+            <span class="ad-slot-label">Advertisement</span>
+            <div class="ad-slot-inner">
+              <!-- Paste Adsterra 300x250 or Monetag 300x250 Banner <script> here -->
+              <span class="ad-slot-hint">Adsterra / Monetag Box Ad (300×250)</span>
+            </div>
+          </aside>
+        </aside>
+      </div>
+    </section>
+
+    <!-- AD SLOT 4: Bottom Leaderboard Banner (728x90 Desktop / 320x50 Mobile) -->
+    <aside id="ad-slot-bottom-banner" class="ad-slot ad-slot-leaderboard" aria-label="Advertisement">
+      <span class="ad-slot-label">Advertisement</span>
+      <div class="ad-slot-inner">
+        <!-- Paste Adsterra 728x90 / 320x50 or Monetag Bottom Banner <script> here -->
+        <span class="ad-slot-hint">Adsterra / Monetag Bottom Banner (728×90 • 320×50)</span>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-main">Made with ❤️ to spread happiness – Welcome 2027!</p>
+    <p class="footer-sub">* Festive New Year celebration game &amp; demo ad preview for entertainment.</p>
+  </footer>
+
+  <!-- Prize Celebration Popup Modal -->
+  <div id="prizeModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="prizeModalTitle">
+    <div class="modal-card modal-prize">
+      <button id="closePrizeModalBtn" type="button" class="modal-close" aria-label="Close popup">&times;</button>
+      <div id="prizeModalIcon" class="modal-emoji">🎁</div>
+      <span class="modal-tag">🎉 Reward Unlocked</span>
+      <h3 id="prizeModalTitle" class="modal-title">Congratulations!</h3>
+      <p id="prizeModalReward" class="modal-reward-name"></p>
+      <p id="prizeModalDesc" class="modal-desc"></p>
+      <div class="modal-actions">
+        <button id="tryAgainBtn" type="button" class="btn btn-primary btn-glow hidden">
+          🔄 TRY AGAIN (USE EXTRA SPIN)
+        </button>
+        <button id="goCreateShareBtn" type="button" class="btn btn-whatsapp btn-glow-green">
+          🎊 Create &amp; Share My Wish
+        </button>
+        <button id="prizeOkBtn" type="button" class="btn btn-secondary btn-small">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simulated 10-Second Demo Ad Modal -->
+  <div id="adModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="adModalTitle">
+    <div class="modal-card modal-ad">
+      <div class="ad-demo-pill">SPONSORED FESTIVE PREVIEW • 10 SEC</div>
+      <h3 id="adModalTitle" class="modal-title">🎆 Welcome 2027 Festive Showcase</h3>
+      <div class="ad-stage">
+        <div class="ad-animated-scene">
+          <span class="ad-scene-emoji">🥂✨🎊</span>
+          <p class="ad-scene-text">Wishing You Joy, Peace &amp; Prosperity in 2027!</p>
+        </div>
+        <div class="ad-countdown-ring">
+          <span id="adCountdownNumber">10</span>
+          <small>sec</small>
+        </div>
+        <div class="ad-progress-track" aria-hidden="true">
+          <div id="adProgressBar" class="ad-progress-fill"></div>
+        </div>
+      </div>
+      <p id="adStatusText" class="modal-desc">
+        Please wait <strong id="adWaitSeconds">10</strong> seconds to unlock your +1 Extra Spin...
+      </p>
+      <div class="modal-actions">
+        <button id="claimAdSpinBtn" type="button" class="btn btn-primary btn-glow hidden">
+          🎁 CLAIM +1 EXTRA SPIN
+        </button>
+        <button id="cancelAdBtn" type="button" class="btn btn-secondary btn-small">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+  <!-- ========================================================================
+       ADSTERRA SOCIAL BAR / POPUNDER & MONETAG VIGNETTE / PUSH SCRIPTS
+       Paste your global Adsterra (Popunder / Social Bar) or Monetag scripts below
+       ======================================================================== -->
+</body>
+</html>

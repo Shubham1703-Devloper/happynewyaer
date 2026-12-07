@@ -1,0 +1,1324 @@
+/* ==========================================================================
+   Happy New Year 2027 – Spin & Win Interactive Application
+   Pure Frontend Vanilla JS (No backend, no database, no login)
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  const TWO_PI = Math.PI * 2;
+  const POINTER_ANGLE = -Math.PI / 2; // Top 12 o'clock pointer
+
+  const STORAGE_KEYS = {
+    spins: 'hny2027_spins_remaining',
+    lastPrize: 'hny2027_last_prize',
+    senderDraft: 'hny2027_sender_name',
+  };
+
+  /* ------------------------------------------------------------------------
+     Adsterra / Monetag Direct Link Integration (Optional)
+     Paste your Adsterra Direct Link or Monetag Direct Link URL below to open
+     it when users click "WATCH AD & GET EXTRA SPIN". When empty (''), the
+     built-in 10-second festive preview countdown runs automatically.
+     ------------------------------------------------------------------------ */
+  const AD_CONFIG = {
+    directLinkUrl: '',
+  };
+
+  /* ------------------------------------------------------------------------
+     Wheel Definition:
+     - Visually displays 6 wedges so the iPhone Dream Prize appears on the wheel
+       for suspense (slows down as it passes), while ONLY 5 reward categories
+       are selectable. Index 0 (iPhone) is strictly unwinnable.
+     ------------------------------------------------------------------------ */
+  const WHEEL_SLICES = [
+    {
+      visualIndex: 0,
+      id: 'iphone-dream',
+      label: 'iPhone 18',
+      subLabel: 'Pro Max',
+      fullTitle: 'iPhone 18 Pro Max (Dream Prize – Just for Fun)',
+      color: '#1e293b',
+      accentColor: '#94a3b8',
+      textColor: '#ffd700',
+      icon: '📱',
+      selectable: false, // NEVER selectable or winnable
+    },
+    {
+      visualIndex: 1,
+      id: 'voucher-10',
+      label: '10% OFF',
+      subLabel: 'Voucher',
+      fullTitle: '10% OFF Shopping Voucher',
+      description: 'Yay! You unlocked a festive 10% OFF Shopping Voucher badge for New Year 2027!',
+      color: '#b45309',
+      accentColor: '#f59e0b',
+      textColor: '#fffbeb',
+      icon: '🛍️',
+      selectable: true,
+      isExtraSpin: false,
+    },
+    {
+      visualIndex: 2,
+      id: 'discount-20',
+      label: '20% OFF',
+      subLabel: 'Special',
+      fullTitle: '20% OFF Special Discount',
+      description: 'Awesome spin! You won the 20% OFF Special Discount New Year celebration reward!',
+      color: '#b91c1c',
+      accentColor: '#ef4444',
+      textColor: '#fff1f2',
+      icon: '🏷️',
+      selectable: true,
+      isExtraSpin: false,
+    },
+    {
+      visualIndex: 3,
+      id: 'mega-50',
+      label: '50% OFF',
+      subLabel: 'Mega Deal',
+      fullTitle: '50% OFF Mega Discount',
+      description: 'Mega Celebration! You landed on the 50% OFF Mega Discount spotlight reward!',
+      color: '#c2410c',
+      accentColor: '#fb923c',
+      textColor: '#fff7ed',
+      icon: '🔥',
+      selectable: true,
+      isExtraSpin: false,
+    },
+    {
+      visualIndex: 4,
+      id: 'extra-spin',
+      label: 'EXTRA SPIN',
+      subLabel: 'Try Again',
+      fullTitle: 'EXTRA SPIN – Try Your Luck Again',
+      description: 'Lucky bounce! You earned +1 Extra Spin—click Try Again to spin the wheel right now!',
+      color: '#047857',
+      accentColor: '#10b981',
+      textColor: '#ecfdf5',
+      icon: '🔄',
+      selectable: true,
+      isExtraSpin: true,
+    },
+    {
+      visualIndex: 5,
+      id: 'free-gift',
+      label: 'FREE GIFT',
+      subLabel: 'Surprise!',
+      fullTitle: 'FREE GIFT / SPECIAL SURPRISE',
+      description: 'Woohoo! You unlocked a Special New Year 2027 Surprise Gift celebration!',
+      color: '#6d28d9',
+      accentColor: '#8b5cf6',
+      textColor: '#f5f3ff',
+      icon: '🎁',
+      selectable: true,
+      isExtraSpin: false,
+    },
+  ];
+
+  // Strictly only the 5 selectable reward categories exist in the winning pool.
+  const SELECTABLE_REWARDS = WHEEL_SLICES.filter((slice) => slice.selectable === true);
+  const SLICE_COUNT = WHEEL_SLICES.length;
+  const SLICE_ANGLE = TWO_PI / SLICE_COUNT;
+
+  /* ------------------------------------------------------------------------
+     DOM References
+     ------------------------------------------------------------------------ */
+  const els = {
+    celebrationCanvas: document.getElementById('celebrationCanvas'),
+    personalizedHeroBanner: document.getElementById('personalizedHeroBanner'),
+    defaultHeroBanner: document.getElementById('defaultHeroBanner'),
+    senderNameHighlight: document.getElementById('senderNameHighlight'),
+    senderQuickBadge: document.getElementById('senderQuickBadge'),
+
+    cdDays: document.getElementById('cdDays'),
+    cdHours: document.getElementById('cdHours'),
+    cdMinutes: document.getElementById('cdMinutes'),
+    cdSeconds: document.getElementById('cdSeconds'),
+    countdownGrid: document.getElementById('countdownGrid'),
+    countdownLabel: document.getElementById('countdownLabel'),
+    countdownArrived: document.getElementById('countdownArrived'),
+
+    wheelCanvas: document.getElementById('wheelCanvas'),
+    spinNowBtn: document.getElementById('spinNowBtn'),
+    centerSpinBtn: document.getElementById('centerSpinBtn'),
+    spinCountDisplay: document.getElementById('spinCountDisplay'),
+    lastPrizeDisplay: document.getElementById('lastPrizeDisplay'),
+    noSpinAlert: document.getElementById('noSpinAlert'),
+
+    watchAdBtn: document.getElementById('watchAdBtn'),
+
+    heroCreateShare: document.getElementById('heroCreateShare'),
+    createShareForm: document.getElementById('createShareForm'),
+    userNameInput: document.getElementById('userNameInput'),
+    generateWishBtn: document.getElementById('generateWishBtn'),
+    nameError: document.getElementById('nameError'),
+    generatedWishCard: document.getElementById('generatedWishCard'),
+    generatedWishText: document.getElementById('generatedWishText'),
+    shareUrlPreview: document.getElementById('shareUrlPreview'),
+    whatsappShareBtn: document.getElementById('whatsappShareBtn'),
+    instagramShareBtn: document.getElementById('instagramShareBtn'),
+
+    prizeModal: document.getElementById('prizeModal'),
+    closePrizeModalBtn: document.getElementById('closePrizeModalBtn'),
+    prizeModalIcon: document.getElementById('prizeModalIcon'),
+    prizeModalTitle: document.getElementById('prizeModalTitle'),
+    prizeModalReward: document.getElementById('prizeModalReward'),
+    prizeModalDesc: document.getElementById('prizeModalDesc'),
+    tryAgainBtn: document.getElementById('tryAgainBtn'),
+    goCreateShareBtn: document.getElementById('goCreateShareBtn'),
+    prizeOkBtn: document.getElementById('prizeOkBtn'),
+
+    adModal: document.getElementById('adModal'),
+    adCountdownNumber: document.getElementById('adCountdownNumber'),
+    adWaitSeconds: document.getElementById('adWaitSeconds'),
+    adProgressBar: document.getElementById('adProgressBar'),
+    adStatusText: document.getElementById('adStatusText'),
+    claimAdSpinBtn: document.getElementById('claimAdSpinBtn'),
+    cancelAdBtn: document.getElementById('cancelAdBtn'),
+
+    toast: document.getElementById('toast'),
+  };
+
+  /* ------------------------------------------------------------------------
+     Helpers
+     ------------------------------------------------------------------------ */
+  function normalizeAngle(rad) {
+    const mod = rad % TWO_PI;
+    return mod < 0 ? mod + TWO_PI : mod;
+  }
+
+  function sanitizeName(raw) {
+    if (typeof raw !== 'string') return '';
+    return raw.replace(/\s+/g, ' ').trim().slice(0, 60);
+  }
+
+  function showToast(message) {
+    clearTimeout(showToast._timer);
+    els.toast.textContent = message;
+    els.toast.classList.remove('hidden');
+    showToast._timer = setTimeout(() => {
+      els.toast.classList.add('hidden');
+    }, 3000);
+  }
+
+  function getBaseShareUrl() {
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      return window.location.origin + window.location.pathname;
+    }
+    return window.location.href.split('?')[0].split('#')[0];
+  }
+
+  function buildPersonalizedShareUrl(name) {
+    const base = getBaseShareUrl();
+    const cleaned = sanitizeName(name);
+    if (!cleaned) return base;
+    return `${base}?from=${encodeURIComponent(cleaned)}`;
+  }
+
+  /* ------------------------------------------------------------------------
+     Web Audio Synthesizer (With Safe Fallbacks)
+     ------------------------------------------------------------------------ */
+  class FestiveAudio {
+    constructor() {
+      this.ctx = null;
+      this.supported = Boolean(window.AudioContext || window.webkitAudioContext);
+    }
+
+    ensureContext() {
+      if (!this.supported) return null;
+      try {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => { });
+        }
+        return this.ctx;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    playTone(freq, duration = 0.16, type = 'sine', volume = 0.06, delay = 0) {
+      const ctx = this.ensureContext();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch (_) {
+        // Ignore audio errors gracefully
+      }
+    }
+
+    playTick(isIphoneZone = false) {
+      // Slightly deeper/crisper suspense tick when passing the iPhone slice
+      const freq = isIphoneZone ? 980 : 660;
+      this.playTone(freq, 0.045, 'triangle', 0.055);
+    }
+
+    playWinFanfare(isExtraSpin = false) {
+      const notes = isExtraSpin
+        ? [523.25, 659.25, 783.99, 1046.5]
+        : [523.25, 659.25, 783.99, 1046.5, 1318.51];
+      notes.forEach((freq, idx) => {
+        this.playTone(freq, 0.28, 'triangle', 0.08, idx * 0.08);
+      });
+    }
+  }
+
+  const audio = new FestiveAudio();
+
+  /* ------------------------------------------------------------------------
+     Background Canvas: Stars, Launching Firecrackers & Falling Confetti
+     ------------------------------------------------------------------------ */
+  class CelebrationBackground {
+    constructor(canvas) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext('2d');
+      this.stars = [];
+      this.confetti = [];
+      this.rockets = [];
+      this.sparks = [];
+      this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      this.width = 0;
+      this.height = 0;
+      this.lastFireworkAt = 0;
+
+      this.resize();
+      window.addEventListener('resize', () => this.resize());
+      this.animate(0);
+    }
+
+    resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      this.width = window.innerWidth;
+      this.height = window.innerHeight;
+      this.canvas.width = this.width * dpr;
+      this.canvas.height = this.height * dpr;
+      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const isMobile = this.width < 640;
+      const starCount = isMobile ? 40 : 80;
+      const confettiCount = isMobile ? 18 : 34;
+
+      this.stars = Array.from({ length: starCount }, () => ({
+        x: Math.random() * this.width,
+        y: Math.random() * this.height,
+        r: Math.random() * 1.5 + 0.5,
+        phase: Math.random() * TWO_PI,
+        speed: Math.random() * 0.03 + 0.01,
+      }));
+
+      this.confetti = Array.from({ length: confettiCount }, () => this.makeConfetti(true));
+    }
+
+    makeConfetti(randomY = false) {
+      const palette = ['#ffd700', '#f59e0b', '#fff3b0', '#ef4444', '#fb7185'];
+      return {
+        x: Math.random() * this.width,
+        y: randomY ? Math.random() * this.height : -12,
+        w: Math.random() * 6 + 4,
+        h: Math.random() * 4 + 3,
+        vy: Math.random() * 1.1 + 0.55,
+        vx: (Math.random() - 0.5) * 0.65,
+        rot: Math.random() * TWO_PI,
+        vRot: (Math.random() - 0.5) * 0.08,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        alpha: Math.random() * 0.4 + 0.35,
+      };
+    }
+
+    launchRocket(targetX = null, targetY = null, particleCount = null, options = {}) {
+      if (this.reducedMotion) {
+        if (options.onBlast) options.onBlast();
+        return;
+      }
+      // Mix launches outside the cards (left/right sky margins) and across the sky
+      const outsideBias = Math.random() > 0.45;
+      const defaultTx = outsideBias
+        ? Math.random() > 0.5
+          ? this.width * (0.04 + Math.random() * 0.12)
+          : this.width * (0.84 + Math.random() * 0.12)
+        : this.width * (0.18 + Math.random() * 0.64);
+      const tx = targetX ?? defaultTx;
+      const ty = targetY ?? this.height * (0.1 + Math.random() * 0.42);
+      const startX = options.startX ?? tx + (Math.random() - 0.5) * 90;
+      const startY = this.height + 14;
+      const palette = ['#ffd700', '#ff3366', '#00e5ff', '#22ff88', '#c084fc', '#ff7b00', '#ff55cc'];
+      const color = palette[Math.floor(Math.random() * palette.length)];
+
+      // Solve initial velocity to reach (tx, ty) smoothly under gravity
+      const frames = options.frames ?? (36 + Math.floor(Math.random() * 16));
+      const gravity = 0.14;
+      const vx = (tx - startX) / frames;
+      const vy = (ty - startY - 0.5 * gravity * frames * frames) / frames;
+
+      this.rockets.push({
+        x: startX,
+        y: startY,
+        vx,
+        vy,
+        gravity,
+        framesLeft: frames,
+        color,
+        particleCount: particleCount ?? (this.width < 640 ? 34 : 54),
+        isGrand: Boolean(options.isGrand),
+        onBlast: options.onBlast || null,
+        trail: [],
+      });
+    }
+
+    launchGrandIntroRocket(onBlast) {
+      let revealed = false;
+      const triggerReveal = () => {
+        if (revealed) return;
+        revealed = true;
+        if (typeof onBlast === 'function') onBlast();
+      };
+
+      if (this.reducedMotion) {
+        triggerReveal();
+        return;
+      }
+
+      // Failsafe so cards always appear even if tab was opened in the background
+      setTimeout(triggerReveal, 1800);
+
+      // Launch one big center rocket straight up into the night sky, then blast & reveal!
+      const centerX = this.width * 0.5;
+      const apexY = this.height * 0.26;
+      const bigCount = this.width < 640 ? 75 : 115;
+
+      this.launchRocket(centerX, apexY, bigCount, {
+        startX: centerX,
+        frames: 48,
+        isGrand: true,
+        onBlast: () => {
+          this.spawnFountain('left');
+          this.spawnFountain('right');
+          this.spawnFirework(centerX * 0.45, apexY + 30, 48);
+          this.spawnFirework(centerX * 1.55, apexY + 30, 48);
+          triggerReveal();
+        },
+      });
+    }
+
+    spawnFirework(cx = null, cy = null, particleCount = 48, isGrand = false) {
+      if (this.reducedMotion) return;
+      const x = cx ?? this.width * (0.1 + Math.random() * 0.8);
+      const y = cy ?? this.height * (0.12 + Math.random() * 0.42);
+      const multiColors = [
+        '#ffd700',
+        '#ff3366',
+        '#00e5ff',
+        '#22ff88',
+        '#c084fc',
+        '#ff7b00',
+        '#ff55cc',
+        '#ffffff',
+      ];
+      const isDoubleRing = isGrand || Math.random() > 0.35;
+
+      for (let i = 0; i < particleCount; i += 1) {
+        const angle = (TWO_PI * i) / particleCount + (Math.random() - 0.5) * 0.22;
+        const baseSpeed = isGrand ? Math.random() * 6.2 + 2.4 : Math.random() * 4.0 + 1.8;
+        const speed = baseSpeed * (isDoubleRing && i % 2 === 0 ? 0.58 : 1);
+        const crackle = isGrand ? i % 3 === 0 : i % 5 === 0;
+        const sparkColor = multiColors[(i + Math.floor(Math.random() * 3)) % multiColors.length];
+        this.sparks.push({
+          x,
+          y,
+          prevX: x,
+          prevY: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: isGrand ? Math.random() * 0.011 + 0.009 : Math.random() * 0.013 + 0.011,
+          size: crackle ? (isGrand ? 3.8 : 3.0) : Math.random() * 2.2 + 1.4,
+          color: sparkColor,
+          crackle,
+          cracklePopped: false,
+        });
+      }
+    }
+
+    spawnFountain(side = 'left') {
+      if (this.reducedMotion) return;
+      const baseX = side === 'left' ? 32 : this.width - 32;
+      const baseY = this.height - 6;
+      const count = this.width < 640 ? 12 : 20;
+      const fountainColors = ['#ffd700', '#ff3366', '#00e5ff', '#22ff88', '#ff7b00'];
+      for (let i = 0; i < count; i += 1) {
+        const spread = side === 'left' ? -Math.PI / 2 + 0.28 : -Math.PI / 2 - 0.28;
+        const angle = spread + (Math.random() - 0.5) * 0.45;
+        const speed = Math.random() * 6.5 + 3.2;
+        this.sparks.push({
+          x: baseX,
+          y: baseY,
+          prevX: baseX,
+          prevY: baseY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 0.95,
+          decay: 0.022 + Math.random() * 0.015,
+          size: 2.1,
+          color: fountainColors[i % fountainColors.length],
+          crackle: false,
+          cracklePopped: true,
+        });
+      }
+    }
+
+    launchOpeningSalvo() {
+      if (this.reducedMotion) return;
+      setTimeout(() => this.launchRocket(this.width * 0.09, this.height * 0.22, 52), 200);
+      setTimeout(() => this.launchRocket(this.width * 0.91, this.height * 0.22, 52), 500);
+      setTimeout(() => this.launchRocket(this.width * 0.5, this.height * 0.18, 60), 850);
+    }
+
+    burstCelebration() {
+      if (this.reducedMotion) return;
+      this.spawnFountain('left');
+      this.spawnFountain('right');
+      this.launchRocket(this.width * 0.08, this.height * 0.24, 58);
+      this.launchRocket(this.width * 0.92, this.height * 0.24, 58);
+      setTimeout(() => {
+        this.spawnFirework(this.width * 0.5, this.height * 0.2, 68);
+      }, 300);
+      setTimeout(() => {
+        this.launchRocket(this.width * 0.34, this.height * 0.2, 54);
+        this.launchRocket(this.width * 0.66, this.height * 0.2, 54);
+      }, 620);
+    }
+
+    animate(timestamp) {
+      requestAnimationFrame((t) => this.animate(t));
+      if (document.hidden) return;
+
+      const ctx = this.ctx;
+      ctx.clearRect(0, 0, this.width, this.height);
+
+      // Stars
+      for (let i = 0; i < this.stars.length; i += 1) {
+        const s = this.stars[i];
+        s.phase += s.speed;
+        const alpha = 0.28 + 0.5 * (0.5 + 0.5 * Math.sin(s.phase));
+        ctx.fillStyle = `rgba(255, 245, 200, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, TWO_PI);
+        ctx.fill();
+      }
+
+      if (this.reducedMotion) return;
+
+      // Periodic launching firecracker rockets + corner fountains
+      if (timestamp - this.lastFireworkAt > 1650) {
+        this.lastFireworkAt = timestamp;
+        this.launchRocket();
+        if (Math.random() > 0.5) {
+          this.spawnFountain(Math.random() > 0.5 ? 'left' : 'right');
+        }
+      }
+
+      // Falling golden confetti
+      for (let i = 0; i < this.confetti.length; i += 1) {
+        const c = this.confetti[i];
+        c.y += c.vy;
+        c.x += c.vx + Math.sin(c.y * 0.02) * 0.25;
+        c.rot += c.vRot;
+
+        if (c.y > this.height + 16) {
+          this.confetti[i] = this.makeConfetti(false);
+          continue;
+        }
+
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rot);
+        ctx.globalAlpha = c.alpha;
+        ctx.fillStyle = c.color;
+        ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        ctx.restore();
+      }
+
+      // Rising firecracker rockets with glowing ember trails
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = this.rockets.length - 1; i >= 0; i -= 1) {
+        const r = this.rockets[i];
+        r.trail.push({ x: r.x, y: r.y });
+        if (r.trail.length > (r.isGrand ? 16 : 8)) r.trail.shift();
+
+        r.x += r.vx;
+        r.y += r.vy;
+        r.vy += r.gravity;
+        r.framesLeft -= 1;
+
+        // Draw rocket tail
+        for (let t = 0; t < r.trail.length; t += 1) {
+          const pt = r.trail[t];
+          const ratio = (t + 1) / r.trail.length;
+          ctx.globalAlpha = ratio * 0.9;
+          ctx.fillStyle = t % 2 === 0 ? '#ffd700' : r.isGrand ? '#ff3366' : r.color;
+          const radius = (r.isGrand ? 2.6 : 1.4) + ratio * (r.isGrand ? 3.2 : 1.5);
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, radius, 0, TWO_PI);
+          ctx.fill();
+        }
+
+        // Bright rocket nose
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = '#fffbeb';
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, r.isGrand ? 5.5 : 3, 0, TWO_PI);
+        ctx.fill();
+
+        if (r.framesLeft <= 0 || (!r.isGrand && r.vy >= 0.4)) {
+          this.spawnFirework(r.x, r.y, r.particleCount, r.isGrand);
+          if (r.onBlast) r.onBlast();
+          this.rockets.splice(i, 1);
+        }
+      }
+
+      // Exploding firecracker sparks + crackling secondary pops
+      for (let i = this.sparks.length - 1; i >= 0; i -= 1) {
+        const p = this.sparks[i];
+        p.prevX = p.x;
+        p.prevY = p.y;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.055; // gravity droop
+        p.vx *= 0.978;
+        p.life -= p.decay;
+
+        // Crackling pop halfway through life
+        if (p.crackle && !p.cracklePopped && p.life < 0.42) {
+          p.cracklePopped = true;
+          for (let k = 0; k < 4; k += 1) {
+            const subAng = Math.random() * TWO_PI;
+            const subSpd = 0.8 + Math.random() * 1.6;
+            this.sparks.push({
+              x: p.x,
+              y: p.y,
+              prevX: p.x,
+              prevY: p.y,
+              vx: Math.cos(subAng) * subSpd,
+              vy: Math.sin(subAng) * subSpd,
+              life: 0.45,
+              decay: 0.026,
+              size: 1.5,
+              color: '#fffbeb',
+              crackle: false,
+              cracklePopped: true,
+            });
+          }
+        }
+
+        if (p.life <= 0) {
+          this.sparks.splice(i, 1);
+          continue;
+        }
+
+        ctx.globalAlpha = Math.max(0, p.life * 0.9);
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = p.size;
+        ctx.beginPath();
+        ctx.moveTo(p.prevX, p.prevY);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * 0.55, 0, TWO_PI);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  const celebrationBg = new CelebrationBackground(els.celebrationCanvas);
+
+  /* ------------------------------------------------------------------------
+     Receiver Personalization (?from=)
+     ------------------------------------------------------------------------ */
+  function initReceiverPersonalization() {
+    const params = new URLSearchParams(window.location.search);
+    const rawFrom = params.get('from');
+    const senderName = sanitizeName(rawFrom || '');
+
+    if (senderName) {
+      els.senderNameHighlight.textContent = senderName;
+      els.senderQuickBadge.textContent =
+        `May 2027 bring lots of happiness, prosperity, good health, and success! — Best Wishes, ${senderName} ❤️`;
+      els.personalizedHeroBanner.classList.remove('hidden');
+      els.defaultHeroBanner.classList.add('hidden');
+      document.title = `🎉 Happy New Year 2027 from ${senderName} – Spin & Win`;
+    } else {
+      els.personalizedHeroBanner.classList.add('hidden');
+      els.defaultHeroBanner.classList.remove('hidden');
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     New Year 2027 Countdown
+     ------------------------------------------------------------------------ */
+  function initCountdown() {
+    const targetTime = new Date(2027, 0, 1, 0, 0, 0).getTime();
+
+    function update() {
+      const diff = targetTime - Date.now();
+      if (diff <= 0) {
+        els.countdownGrid.classList.add('hidden');
+        els.countdownLabel.textContent = '🎆 Happy New Year 2027!';
+        els.countdownArrived.classList.remove('hidden');
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      els.cdDays.textContent = String(days).padStart(2, '0');
+      els.cdHours.textContent = String(hours).padStart(2, '0');
+      els.cdMinutes.textContent = String(minutes).padStart(2, '0');
+      els.cdSeconds.textContent = String(seconds).padStart(2, '0');
+    }
+
+    update();
+    setInterval(update, 1000);
+  }
+
+  /* ------------------------------------------------------------------------
+     Spin & Win Wheel Engine
+     ------------------------------------------------------------------------ */
+  const wheelState = {
+    spinsLeft: 1,
+    lastPrize: 'None yet',
+    isSpinning: false,
+    // Start rotation so slice 3 faces top cleanly on load
+    currentRotation: normalizeAngle(POINTER_ANGLE - 3.5 * SLICE_ANGLE),
+    lastTickSliceIndex: -1,
+  };
+
+  function loadSpinState() {
+    try {
+      const savedSpins = localStorage.getItem(STORAGE_KEYS.spins);
+      if (savedSpins !== null) {
+        const parsed = parseInt(savedSpins, 10);
+        if (!Number.isNaN(parsed) && parsed >= 0) {
+          wheelState.spinsLeft = parsed;
+        }
+      }
+      const savedPrize = localStorage.getItem(STORAGE_KEYS.lastPrize);
+      if (savedPrize) {
+        wheelState.lastPrize = savedPrize;
+      }
+    } catch (_) {
+      // Ignore localStorage failures in private mode
+    }
+    renderSpinStatus();
+  }
+
+  function saveSpinState() {
+    try {
+      localStorage.setItem(STORAGE_KEYS.spins, String(wheelState.spinsLeft));
+      localStorage.setItem(STORAGE_KEYS.lastPrize, wheelState.lastPrize);
+    } catch (_) {
+      // Ignore storage errors
+    }
+  }
+
+  function renderSpinStatus() {
+    els.spinCountDisplay.textContent = String(wheelState.spinsLeft);
+    els.lastPrizeDisplay.textContent = wheelState.lastPrize;
+
+    const disableButtons = wheelState.isSpinning;
+    els.spinNowBtn.disabled = disableButtons;
+    els.centerSpinBtn.disabled = disableButtons;
+
+    if (!wheelState.isSpinning && wheelState.spinsLeft <= 0) {
+      els.noSpinAlert.classList.remove('hidden');
+    } else {
+      els.noSpinAlert.classList.add('hidden');
+    }
+  }
+
+  function getSliceAtRotation(rotation) {
+    const relative = normalizeAngle(POINTER_ANGLE - rotation);
+    const index = Math.floor(relative / SLICE_ANGLE) % SLICE_COUNT;
+    return WHEEL_SLICES[index];
+  }
+
+  // Preload real iPhone 18 Pro Max image for the wheel's dream teaser slice
+  const iphoneSliceImage = new Image();
+  let iphoneSliceImageReady = false;
+  iphoneSliceImage.onload = () => {
+    iphoneSliceImageReady = true;
+    drawWheel();
+  };
+  iphoneSliceImage.src = 'assets/iphone-18-pro-max.jpg';
+
+  function drawWheel() {
+    const canvas = els.wheelCanvas;
+    const ctx = canvas.getContext('2d');
+    const size = canvas.width;
+    const cx = size / 2;
+    const cy = size / 2;
+    const outerRadius = size / 2 - 12;
+
+    ctx.clearRect(0, 0, size, size);
+
+    // Outer metallic gold rim
+    const rimGrad = ctx.createRadialGradient(cx, cy, outerRadius - 14, cx, cy, outerRadius + 8);
+    rimGrad.addColorStop(0, '#fff3b0');
+    rimGrad.addColorStop(0.5, '#f59e0b');
+    rimGrad.addColorStop(1, '#78350f');
+    ctx.beginPath();
+    ctx.arc(cx, cy, outerRadius + 6, 0, TWO_PI);
+    ctx.fillStyle = rimGrad;
+    ctx.fill();
+
+    // Draw the 6 visual wedges
+    for (let i = 0; i < SLICE_COUNT; i += 1) {
+      const slice = WHEEL_SLICES[i];
+      const startAngle = wheelState.currentRotation + i * SLICE_ANGLE;
+      const endAngle = startAngle + SLICE_ANGLE;
+      const midAngle = startAngle + SLICE_ANGLE / 2;
+
+      const grad = ctx.createRadialGradient(cx, cy, 30, cx, cy, outerRadius - 8);
+      grad.addColorStop(0, slice.accentColor);
+      grad.addColorStop(1, slice.color);
+
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, outerRadius - 8, startAngle, endAngle);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Golden divider line
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = 'rgba(255, 232, 133, 0.85)';
+      ctx.stroke();
+
+      // Slice text & icon
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(midAngle);
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+
+      // Icon or real iPhone 18 Pro Max thumbnail
+      if (slice.id === 'iphone-dream' && iphoneSliceImageReady) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(outerRadius - 32, 0, 17, 0, TWO_PI);
+        ctx.clip();
+        ctx.drawImage(iphoneSliceImage, outerRadius - 49, -17, 34, 34);
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.arc(outerRadius - 32, 0, 17, 0, TWO_PI);
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = '#ffd700';
+        ctx.stroke();
+      } else {
+        ctx.font = '24px sans-serif';
+        ctx.fillText(slice.icon, outerRadius - 24, 0);
+      }
+
+      // Main label
+      ctx.fillStyle = slice.textColor;
+      ctx.font = '700 15px "Plus Jakarta Sans", Poppins, sans-serif';
+      ctx.fillText(slice.label, outerRadius - 56, -9);
+
+      // Sub label
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+      ctx.font = '500 12px "Plus Jakarta Sans", Poppins, sans-serif';
+      ctx.fillText(slice.subLabel, outerRadius - 56, 11);
+
+      ctx.restore();
+    }
+
+    // Rim decorative twinkling LED bulbs
+    const bulbCount = 18;
+    const blinkPhase = Math.floor(Date.now() / 380) % 2;
+    for (let b = 0; b < bulbCount; b += 1) {
+      const angle = wheelState.currentRotation + (b * TWO_PI) / bulbCount;
+      const bx = cx + Math.cos(angle) * (outerRadius - 1);
+      const by = cy + Math.sin(angle) * (outerRadius - 1);
+      const isLit = b % 2 === blinkPhase;
+      ctx.beginPath();
+      ctx.arc(bx, by, isLit ? 4.8 : 3.6, 0, TWO_PI);
+      ctx.fillStyle = isLit ? '#fffbeb' : '#f59e0b';
+      ctx.fill();
+    }
+  }
+
+  /**
+   * Builds a strictly increasing rotation lookup table from startRot to targetRot.
+   * Slows down smoothly whenever the pointer passes across the iPhone Dream Prize
+   * slice in the final portion of the spin, creating high suspense without ever
+   * stopping on the iPhone.
+   */
+  function buildSuspenseRotationCurve(startRot, targetRot, steps = 260) {
+    const totalDelta = targetRot - startRot;
+
+    // First pass: base deceleration profile to estimate angle at each step
+    const baseWeights = [];
+    let baseSum = 0;
+    for (let k = 0; k < steps; k += 1) {
+      const u = k / (steps - 1);
+      const w = Math.pow(1 - u, 2.35) + 0.022;
+      baseWeights.push(w);
+      baseSum += w;
+    }
+
+    // Second pass: apply smooth slowdown whenever pointer nears slice 0 (iPhone)
+    // during the final half of the spin
+    const finalWeights = [];
+    let finalSum = 0;
+    let running = 0;
+    for (let k = 0; k < steps; k += 1) {
+      running += baseWeights[k];
+      const approxU = running / baseSum;
+      const approxRot = startRot + approxU * totalDelta;
+      const relative = normalizeAngle(POINTER_ANGLE - approxRot);
+
+      // Distance from center of iPhone slice (slice 0: 0..SLICE_ANGLE)
+      const iphoneCenter = SLICE_ANGLE * 0.5;
+      let dist = Math.abs(relative - iphoneCenter);
+      if (dist > Math.PI) dist = TWO_PI - dist;
+
+      let suspenseFactor = 1;
+      if (approxU > 0.48 && dist < SLICE_ANGLE * 0.8) {
+        const normalizedDist = dist / (SLICE_ANGLE * 0.55);
+        suspenseFactor = 1 - 0.68 * Math.exp(-(normalizedDist * normalizedDist));
+      }
+
+      const w = baseWeights[k] * suspenseFactor;
+      finalWeights.push(w);
+      finalSum += w;
+    }
+
+    // Integrate into monotonically increasing angles in [startRot, targetRot]
+    const angles = [startRot];
+    let acc = 0;
+    for (let k = 0; k < steps; k += 1) {
+      acc += finalWeights[k];
+      angles.push(startRot + (acc / finalSum) * totalDelta);
+    }
+    angles[angles.length - 1] = targetRot;
+    return angles;
+  }
+
+  function sampleCurve(curve, t) {
+    const clamped = Math.max(0, Math.min(1, t));
+    const scaled = clamped * (curve.length - 1);
+    const idx = Math.floor(scaled);
+    const frac = scaled - idx;
+    if (idx >= curve.length - 1) return curve[curve.length - 1];
+    return curve[idx] + (curve[idx + 1] - curve[idx]) * frac;
+  }
+
+  function spinWheel() {
+    if (wheelState.isSpinning) return;
+
+    if (wheelState.spinsLeft <= 0) {
+      els.noSpinAlert.classList.remove('hidden');
+      els.noSpinAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      showToast('No spins left! Click "WATCH AD & GET EXTRA SPIN" to unlock +1 spin.');
+      els.watchAdBtn.focus();
+      return;
+    }
+
+    wheelState.spinsLeft -= 1;
+    wheelState.isSpinning = true;
+    renderSpinStatus();
+
+    // Pick winner strictly from the 5 selectable reward categories (never iPhone)
+    const winnerIndex = Math.floor(Math.random() * SELECTABLE_REWARDS.length);
+    const winner = SELECTABLE_REWARDS[winnerIndex];
+
+    // Safe margin inside the chosen selectable slice (18%..82% of slice width)
+    const offsetInsideSlice = SLICE_ANGLE * (0.18 + Math.random() * 0.64);
+    const targetMod = normalizeAngle(
+      POINTER_ANGLE - (winner.visualIndex * SLICE_ANGLE + offsetInsideSlice)
+    );
+    const currentMod = normalizeAngle(wheelState.currentRotation);
+    const deltaMod = normalizeAngle(targetMod - currentMod);
+
+    const fullSpins = 5 + Math.floor(Math.random() * 2); // 5 or 6 full rotations
+    const startRot = wheelState.currentRotation;
+    const targetRot = startRot + fullSpins * TWO_PI + deltaMod;
+
+    // Runtime safeguard: confirm targetRot lands on the chosen selectable reward, never iPhone
+    const verifiedLanding = getSliceAtRotation(targetRot);
+    if (!verifiedLanding.selectable || verifiedLanding.id !== winner.id) {
+      // Should never occur, but keeps invariant ironclad
+      wheelState.spinsLeft += 1;
+      wheelState.isSpinning = false;
+      renderSpinStatus();
+      return;
+    }
+
+    const curve = buildSuspenseRotationCurve(startRot, targetRot);
+    const durationMs = 5400;
+    const startTime = performance.now();
+    wheelState.lastTickSliceIndex = getSliceAtRotation(startRot).visualIndex;
+
+    function frame(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(1, elapsed / durationMs);
+
+      wheelState.currentRotation = sampleCurve(curve, progress);
+      drawWheel();
+
+      const currentSlice = getSliceAtRotation(wheelState.currentRotation);
+      if (currentSlice.visualIndex !== wheelState.lastTickSliceIndex) {
+        wheelState.lastTickSliceIndex = currentSlice.visualIndex;
+        audio.playTick(currentSlice.id === 'iphone-dream');
+      }
+
+      if (progress < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        finishSpin(winner);
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  function finishSpin(winner) {
+    wheelState.isSpinning = false;
+    wheelState.lastPrize = winner.fullTitle;
+
+    if (winner.isExtraSpin) {
+      wheelState.spinsLeft += 1;
+    }
+
+    saveSpinState();
+    renderSpinStatus();
+
+    audio.playWinFanfare(winner.isExtraSpin);
+    celebrationBg.burstCelebration();
+    openPrizeModal(winner);
+  }
+
+  /* ------------------------------------------------------------------------
+     Prize Celebration Popup Modal
+     ------------------------------------------------------------------------ */
+  function openPrizeModal(prize) {
+    els.prizeModalIcon.textContent = prize.icon;
+    els.prizeModalTitle.textContent = prize.isExtraSpin
+      ? 'Bonus Extra Spin Unlocked!'
+      : '🎉 Congratulations!';
+    els.prizeModalReward.textContent = prize.fullTitle;
+    els.prizeModalDesc.textContent = prize.description;
+
+    if (prize.isExtraSpin) {
+      els.tryAgainBtn.classList.remove('hidden');
+      els.prizeOkBtn.textContent = 'Close';
+    } else {
+      els.tryAgainBtn.classList.add('hidden');
+      els.prizeOkBtn.textContent = 'Close';
+    }
+
+    els.prizeModal.classList.remove('hidden');
+  }
+
+  function closePrizeModal() {
+    els.prizeModal.classList.add('hidden');
+  }
+
+  /* ------------------------------------------------------------------------
+     Simulated 10-Second Demo Ad Experience
+     ------------------------------------------------------------------------ */
+  let adInterval = null;
+
+  function openDemoAdModal() {
+    if (wheelState.isSpinning) {
+      showToast('Wait for the wheel to finish spinning first!');
+      return;
+    }
+
+    if (AD_CONFIG.directLinkUrl) {
+      window.open(AD_CONFIG.directLinkUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    clearInterval(adInterval);
+    let remaining = 10;
+
+    els.adCountdownNumber.textContent = '10';
+    els.adWaitSeconds.textContent = '10';
+    els.adProgressBar.style.width = '0%';
+    els.adStatusText.innerHTML =
+      'Please wait <strong id="adWaitSeconds">10</strong> seconds to unlock your +1 Extra Spin...';
+    els.claimAdSpinBtn.classList.add('hidden');
+    els.cancelAdBtn.classList.remove('hidden');
+    els.adModal.classList.remove('hidden');
+
+    adInterval = setInterval(() => {
+      remaining -= 1;
+      const pct = ((10 - remaining) / 10) * 100;
+      els.adCountdownNumber.textContent = String(Math.max(0, remaining));
+      els.adProgressBar.style.width = `${pct}%`;
+
+      const waitEl = document.getElementById('adWaitSeconds');
+      if (waitEl) waitEl.textContent = String(Math.max(0, remaining));
+
+      if (remaining <= 0) {
+        clearInterval(adInterval);
+        adInterval = null;
+        els.adStatusText.textContent = '✅ Showcase Completed! Your +1 Extra Spin is ready.';
+        els.claimAdSpinBtn.classList.remove('hidden');
+        els.cancelAdBtn.classList.add('hidden');
+        audio.playWinFanfare(true);
+      }
+    }, 1000);
+  }
+
+  function closeDemoAdModal() {
+    clearInterval(adInterval);
+    adInterval = null;
+    els.adModal.classList.add('hidden');
+  }
+
+  function claimDemoAdSpin() {
+    wheelState.spinsLeft += 1;
+    saveSpinState();
+    renderSpinStatus();
+    closeDemoAdModal();
+    celebrationBg.burstCelebration();
+    showToast('🎉 +1 Extra Spin unlocked! Good luck!');
+    document.getElementById('spin-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  /* ------------------------------------------------------------------------
+     Unified Post-Spin Create & Share (Wishes + WhatsApp)
+     ------------------------------------------------------------------------ */
+  function buildWishText(name) {
+    return (
+      `Happy New Year 2027 to You and Your Family! ❤️\n\n` +
+      `May this year bring lots of happiness, prosperity, good health, and success.\n\n` +
+      `Best Wishes, ${name}`
+    );
+  }
+
+  function updateShareLinkPreview() {
+    const name = sanitizeName(els.userNameInput.value);
+    const personalUrl = buildPersonalizedShareUrl(name);
+
+    els.shareUrlPreview.textContent = personalUrl;
+    els.shareUrlPreview.href = personalUrl;
+
+    if (name) {
+      const waMessage = buildWhatsAppMessage(name);
+      els.whatsappShareBtn.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(waMessage)}`;
+    } else {
+      els.whatsappShareBtn.href = 'https://api.whatsapp.com/send';
+    }
+    els.instagramShareBtn.href = 'https://www.instagram.com/direct/inbox/';
+  }
+
+  function renderWishCard(name) {
+    els.generatedWishText.textContent = buildWishText(name);
+    els.generatedWishCard.classList.remove('hidden');
+  }
+
+  function buildWhatsAppMessage(name) {
+    const personalUrl = buildPersonalizedShareUrl(name);
+    return (
+      `🎉 Happy New Year 2027! 🎉\n\n` +
+      `A special New Year surprise is waiting for you and your family!\n\n` +
+      `🎁 Open this link and celebrate with a fun Spin & Win game:\n\n` +
+      `${personalUrl}\n\n` +
+      `Wishing you a wonderful 2027! ❤️`
+    );
+  }
+
+  function requireUserName() {
+    const name = sanitizeName(els.userNameInput.value);
+    if (!name) {
+      els.nameError.classList.remove('hidden');
+      els.userNameInput.focus();
+      return '';
+    }
+    els.nameError.classList.add('hidden');
+    try {
+      localStorage.setItem(STORAGE_KEYS.senderDraft, name);
+    } catch (_) {
+      // Ignore storage errors
+    }
+    return name;
+  }
+
+  function handleGenerateWish() {
+    const name = requireUserName();
+    if (!name) return;
+    renderWishCard(name);
+    updateShareLinkPreview();
+    celebrationBg.burstCelebration();
+  }
+
+  function handleWhatsAppShare(event) {
+    const name = requireUserName();
+    if (!name) {
+      event.preventDefault();
+      return;
+    }
+
+    renderWishCard(name);
+    updateShareLinkPreview();
+    showToast(`Opening WhatsApp to share your 2027 wish from ${name}!`);
+  }
+
+  async function handleInstagramShare(event) {
+    const name = requireUserName();
+    if (!name) {
+      event.preventDefault();
+      return;
+    }
+
+    renderWishCard(name);
+    updateShareLinkPreview();
+
+    const personalUrl = buildPersonalizedShareUrl(name);
+    const message = buildWhatsAppMessage(name);
+
+    // Use native OS share sheet on supported mobile/desktop browsers so Instagram
+    // receives the clickable link directly without needing any copy button.
+    if (navigator.share) {
+      event.preventDefault();
+      try {
+        await navigator.share({
+          title: `🎉 Happy New Year 2027 from ${name}`,
+          text: message,
+          url: personalUrl,
+        });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+      window.open('https://www.instagram.com/direct/inbox/', '_blank', 'noopener,noreferrer');
+      return;
+    }
+
+    showToast(`Opening Instagram—share your link from ${name}!`);
+  }
+
+  /* ------------------------------------------------------------------------
+     Event Wiring & Boot
+     ------------------------------------------------------------------------ */
+  function bindEvents() {
+    els.spinNowBtn.addEventListener('click', spinWheel);
+    els.centerSpinBtn.addEventListener('click', spinWheel);
+
+    els.closePrizeModalBtn.addEventListener('click', closePrizeModal);
+    els.prizeOkBtn.addEventListener('click', closePrizeModal);
+    els.tryAgainBtn.addEventListener('click', () => {
+      closePrizeModal();
+      spinWheel();
+    });
+    els.goCreateShareBtn.addEventListener('click', () => {
+      closePrizeModal();
+      const welcomeEl = document.getElementById('welcome');
+      if (welcomeEl) {
+        welcomeEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      els.userNameInput.classList.remove('input-attention');
+      void els.userNameInput.offsetWidth;
+      els.userNameInput.classList.add('input-attention');
+      setTimeout(() => {
+        try {
+          els.userNameInput.focus({ preventScroll: true });
+        } catch (_) {
+          // Skip focus if preventScroll unsupported so header stays visible
+        }
+      }, 450);
+    });
+
+    els.prizeModal.addEventListener('click', (e) => {
+      if (e.target === els.prizeModal) closePrizeModal();
+    });
+
+    els.watchAdBtn.addEventListener('click', openDemoAdModal);
+    els.cancelAdBtn.addEventListener('click', closeDemoAdModal);
+    els.claimAdSpinBtn.addEventListener('click', claimDemoAdSpin);
+
+    els.generateWishBtn.addEventListener('click', handleGenerateWish);
+
+    els.createShareForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      handleGenerateWish();
+    });
+    els.userNameInput.addEventListener('input', () => {
+      const name = sanitizeName(els.userNameInput.value);
+      if (name) {
+        els.nameError.classList.add('hidden');
+        renderWishCard(name);
+      } else {
+        els.generatedWishCard.classList.add('hidden');
+      }
+      updateShareLinkPreview();
+    });
+    els.whatsappShareBtn.addEventListener('click', handleWhatsAppShare);
+    els.instagramShareBtn.addEventListener('click', handleInstagramShare);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePrizeModal();
+        closeDemoAdModal();
+      }
+    });
+  }
+
+  function init() {
+    initReceiverPersonalization();
+    initCountdown();
+    loadSpinState();
+    drawWheel();
+    setInterval(() => {
+      if (!wheelState.isSpinning && !document.hidden) drawWheel();
+    }, 380);
+
+    // Restore any previously typed sender draft for convenience
+    try {
+      const savedDraft = localStorage.getItem(STORAGE_KEYS.senderDraft);
+      if (savedDraft && !els.userNameInput.value) {
+        els.userNameInput.value = savedDraft;
+        renderWishCard(sanitizeName(savedDraft));
+      }
+    } catch (_) {
+      // Ignore storage errors
+    }
+
+    updateShareLinkPreview();
+    bindEvents();
+
+    // Launch one big firecracker rocket into the sky, blast, then reveal cards & wishes!
+    celebrationBg.launchGrandIntroRocket(() => {
+      document.body.classList.remove('intro-pending');
+    });
+  }
+
+  init();
+})();
