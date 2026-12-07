@@ -22,8 +22,25 @@
      built-in 10-second festive preview countdown runs automatically.
      ------------------------------------------------------------------------ */
   const AD_CONFIG = {
-    directLinkUrl: '',
+    directLinkUrl: 'https://uplcm.com/4/12442598',
+    vignetteZoneId: '12442602',
+    vignetteSrc: 'https://n6wxm.com/vignette.min.js',
   };
+
+  let vignetteLoaded = false;
+
+  function triggerExtraSpinVignette() {
+    if (vignetteLoaded || !AD_CONFIG.vignetteSrc) return;
+    vignetteLoaded = true;
+    try {
+      const s = document.createElement('script');
+      s.dataset.zone = AD_CONFIG.vignetteZoneId;
+      s.src = AD_CONFIG.vignetteSrc;
+      ([document.documentElement, document.body].filter(Boolean).pop()).appendChild(s);
+    } catch (_) {
+      // Fail silently if blocked
+    }
+  }
 
   /* ------------------------------------------------------------------------
      Wheel Definition:
@@ -1060,6 +1077,7 @@
     if (AD_CONFIG.directLinkUrl) {
       window.open(AD_CONFIG.directLinkUrl, '_blank', 'noopener,noreferrer');
     }
+    triggerExtraSpinVignette();
 
     clearInterval(adInterval);
     let remaining = 10;
