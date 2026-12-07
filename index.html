@@ -134,17 +134,15 @@
   <!-- Full-screen Canvas for Stars, Fireworks & Falling Golden Confetti -->
   <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
 
-  <main class="page-wrapper">
-    <!-- AD SLOT 1: Top Leaderboard Banner (728x90 Desktop / 320x50 Mobile) -->
-    <aside id="ad-slot-top-banner" class="ad-slot ad-slot-leaderboard" aria-label="Advertisement">
-      <span class="ad-slot-label">Advertisement</span>
-      <div class="ad-slot-inner">
-        <!-- Paste Adsterra 728x90 / 320x50 or Monetag Banner <script> here -->
-        <span class="ad-slot-hint">Adsterra / Monetag Banner Slot (728×90 • 320×50)</span>
-      </div>
-    </aside>
+  <div class="desktop-ad-shell">
+    <!-- LEFT SIDE AD RAIL (Desktop >= 1340px — Monetag / Adsterra 160x600) -->
+    <aside id="ad-slot-left-rail" class="ad-rail ad-rail-left" aria-label="Left Side Ad"><!-- Paste Monetag / Adsterra 160x600 Left Skyscraper <script> here --></aside>
 
-    <!-- 1. Compact Welcome Screen (Fits cleanly in first viewport) -->
+    <main class="page-wrapper">
+      <!-- AD SLOT 1: Top Banner (728x90 Desktop / 320x50 Mobile) -->
+      <aside id="ad-slot-top-banner" class="ad-slot ad-slot-leaderboard" aria-label="Advertisement"><!-- Paste Monetag / Adsterra 728x90 or 320x50 Banner <script> here --></aside>
+
+      <!-- 1. Compact Welcome Screen (Fits cleanly in first viewport) -->
     <section id="welcome" class="hero-section section-card">
       <!-- Personalized Receiver Greeting (shown automatically when ?from= exists) -->
       <div id="personalizedHeroBanner" class="personalized-banner hidden" role="status" aria-live="polite">
@@ -280,14 +278,8 @@
       </div>
     </section>
 
-    <!-- AD SLOT 2: In-Feed Native Banner (Adsterra Native / Monetag Native) -->
-    <aside id="ad-slot-native" class="ad-slot ad-slot-native" aria-label="Sponsored">
-      <span class="ad-slot-label">Sponsored</span>
-      <div class="ad-slot-inner">
-        <!-- Paste Adsterra Native Banner (<script> + <div id="container-...">) or Monetag Native widget here -->
-        <span class="ad-slot-hint">Adsterra / Monetag Native Ad Slot (Responsive)</span>
-      </div>
-    </aside>
+    <!-- AD SLOT 2: In-Feed Native Banner (Monetag / Adsterra) -->
+    <aside id="ad-slot-native" class="ad-slot ad-slot-native" aria-label="Sponsored"><!-- Paste Monetag / Adsterra Native Banner <script> here --></aside>
 
     <!-- 2. Spin & Win Wheel (Directly below Native Ad Slot) -->
     <section id="spin-section" class="spin-section section-card">
@@ -388,13 +380,7 @@
           </div>
 
           <!-- AD SLOT 3: Medium Rectangle (300x250) -->
-          <aside id="ad-slot-rectangle" class="ad-slot ad-slot-rectangle" aria-label="Advertisement">
-            <span class="ad-slot-label">Advertisement</span>
-            <div class="ad-slot-inner">
-              <!-- Paste Adsterra 300x250 or Monetag 300x250 Banner <script> here -->
-              <span class="ad-slot-hint">Adsterra / Monetag Box Ad (300×250)</span>
-            </div>
-          </aside>
+          <aside id="ad-slot-rectangle" class="ad-slot ad-slot-rectangle" aria-label="Advertisement"><!-- Paste Monetag / Adsterra 300x250 Banner <script> here --></aside>
         </aside>
       </div>
     </section>
@@ -431,15 +417,13 @@
       </div>
     </section>
 
-    <!-- AD SLOT 4: Bottom Leaderboard Banner (728x90 Desktop / 320x50 Mobile) -->
-    <aside id="ad-slot-bottom-banner" class="ad-slot ad-slot-leaderboard" aria-label="Advertisement">
-      <span class="ad-slot-label">Advertisement</span>
-      <div class="ad-slot-inner">
-        <!-- Paste Adsterra 728x90 / 320x50 or Monetag Bottom Banner <script> here -->
-        <span class="ad-slot-hint">Adsterra / Monetag Bottom Banner (728×90 • 320×50)</span>
-      </div>
-    </aside>
-  </main>
+    <!-- AD SLOT 4: Bottom Banner (728x90 Desktop / 320x50 Mobile) -->
+    <aside id="ad-slot-bottom-banner" class="ad-slot ad-slot-leaderboard" aria-label="Advertisement"><!-- Paste Monetag / Adsterra Bottom Banner <script> here --></aside>
+    </main>
+
+    <!-- RIGHT SIDE AD RAIL (Desktop >= 1340px — Monetag / Adsterra 160x600) -->
+    <aside id="ad-slot-right-rail" class="ad-rail ad-rail-right" aria-label="Right Side Ad"><!-- Paste Monetag / Adsterra 160x600 Right Skyscraper <script> here --></aside>
+  </div>
 
   <footer class="site-footer">
     <p class="footer-main">Made with ❤️ to spread happiness – Welcome 2027!</p>
