@@ -249,9 +249,16 @@ body.intro-pending .ad-rail {
    ========================================================================== */
 .hero-section {
   text-align: center;
-  padding: 30px 20px;
-  border-color: rgba(255, 215, 0, 0.42);
-  box-shadow: var(--shadow-card), var(--shadow-gold);
+  padding: 36px 24px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 215, 0, 0.15), transparent 58%),
+    radial-gradient(ellipse at 50% 100%, rgba(239, 68, 68, 0.11), transparent 55%),
+    var(--surface-glass);
+  border-color: rgba(255, 215, 0, 0.55);
+  box-shadow:
+    var(--shadow-card),
+    0 0 40px rgba(255, 215, 0, 0.14),
+    inset 0 1px 0 rgba(255, 243, 176, 0.25);
 }
 
 .ui-icon {
@@ -279,15 +286,17 @@ body.intro-pending .ad-rail {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 6px 16px;
-  margin-bottom: 14px;
+  padding: 7px 18px;
+  margin-bottom: 16px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, rgba(239, 68, 68, 0.25), rgba(255, 215, 0, 0.25));
-  border: 1px solid rgba(255, 215, 0, 0.45);
-  color: var(--gold-light);
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.32), rgba(255, 215, 0, 0.28), rgba(239, 68, 68, 0.32));
+  border: 1px solid rgba(255, 215, 0, 0.6);
+  box-shadow: 0 4px 18px rgba(255, 215, 0, 0.18);
+  color: #fff3b0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .hero-title {
@@ -344,35 +353,43 @@ body.intro-pending .ad-rail {
 }
 
 .receiver-subline {
-  margin: 4px 0 8px;
+  margin: 4px 0 12px;
   font-family: var(--font-script);
-  font-size: clamp(1.7rem, 4.4vw, 2.45rem);
+  font-size: clamp(1.8rem, 4.6vw, 2.6rem);
   font-weight: 400;
-  color: #fff3b0;
-  text-shadow: 0 0 16px rgba(255, 215, 0, 0.45);
+  color: #fff5c0;
+  text-shadow: 0 0 22px rgba(255, 215, 0, 0.55), 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
 .sender-callout {
-  margin: 0 0 14px;
+  margin: 0 0 18px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  font-size: clamp(1.05rem, 2.8vw, 1.35rem);
-  color: var(--text-muted);
+  gap: 10px;
+  font-size: clamp(0.85rem, 2.2vw, 0.98rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(226, 232, 240, 0.82);
 }
 
 .sender-name-glow {
   display: inline-block;
-  padding: 4px 18px;
+  padding: 8px 28px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 215, 0, 0.14);
-  border: 1px solid rgba(255, 215, 0, 0.5);
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.22), rgba(245, 158, 11, 0.12), rgba(239, 68, 68, 0.16));
+  border: 1.5px solid rgba(255, 215, 0, 0.75);
+  box-shadow:
+    0 0 26px rgba(255, 215, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
   font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(1.3rem, 3.8vw, 2rem);
-  color: var(--gold);
-  text-shadow: 0 0 18px rgba(255, 215, 0, 0.75);
+  letter-spacing: 0.06em;
+  text-transform: none;
+  color: #ffe566;
+  text-shadow: 0 0 18px rgba(255, 215, 0, 0.78), 0 2px 6px rgba(0, 0, 0, 0.55);
   animation: senderGlowPulse 2.4s ease-in-out infinite;
 }
 

@@ -1640,13 +1640,10 @@
       if (!wheelState.isSpinning && !document.hidden) drawWheel();
     }, 380);
 
-    // Restore any previously typed sender draft for convenience
+    // Always start with a blank sender name input on page load
+    els.userNameInput.value = '';
     try {
-      const savedDraft = localStorage.getItem(STORAGE_KEYS.senderDraft);
-      if (savedDraft && !els.userNameInput.value) {
-        els.userNameInput.value = savedDraft;
-        renderWishCard(sanitizeName(savedDraft));
-      }
+      localStorage.removeItem(STORAGE_KEYS.senderDraft);
     } catch (_) {
       // Ignore storage errors
     }
