@@ -44,7 +44,7 @@ html {
   scroll-behavior: smooth;
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -56,7 +56,7 @@ body {
   color: var(--text-main);
   background-color: var(--bg-deep);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Fixed Gradient Sky Layer (never scrolls on desktop or mobile) */
@@ -1498,6 +1498,195 @@ body.intro-pending .ad-rail {
     opacity: 1;
     transform: translate(-50%, 0);
   }
+}
+
+/* Bottom Static Winner Toast */
+.winner-toast {
+  position: fixed;
+  bottom: 18px;
+  left: 20px;
+  z-index: 94;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(360px, calc(100vw - 28px));
+  padding: 11px 15px;
+  border-radius: 16px;
+  background: rgba(12, 19, 44, 0.96);
+  border: 1px solid rgba(255, 215, 0, 0.55);
+  color: #fff;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 18px rgba(255, 215, 0, 0.14);
+  backdrop-filter: blur(10px);
+  animation: winnerToastIn 0.35s ease-out both;
+}
+
+.winner-toast.hidden {
+  display: none;
+}
+
+.winner-toast.winner-toast-exit {
+  animation: winnerToastOut 0.35s ease-in forwards;
+}
+
+.winner-toast-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 215, 0, 0.45);
+}
+
+.winner-toast-content {
+  min-width: 0;
+}
+
+.winner-toast-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--gold, #ffd700);
+  line-height: 1.25;
+  margin-bottom: 2px;
+}
+
+.winner-toast-msg {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.35;
+}
+
+@media (max-width: 640px) {
+  .winner-toast {
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    width: calc(100vw - 24px);
+    max-width: 380px;
+    animation-name: toastSlideUp;
+  }
+
+  .winner-toast.winner-toast-exit {
+    animation: winnerToastOutMobile 0.35s ease-in forwards;
+  }
+}
+
+@keyframes winnerToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes winnerToastOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes winnerToastOutMobile {
+  from {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+}
+
+/* Save2Convert Free PDF Tools Promotion Card */
+.promo-pdf-card {
+  text-align: center;
+}
+
+.promo-pdf-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+  color: #071022;
+  background: linear-gradient(90deg, #ffd700, #38bdf8);
+}
+
+.promo-pdf-title {
+  margin: 0 0 10px;
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.25;
+  background: linear-gradient(90deg, #ffffff, #bae6fd, #ffd700);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.promo-pdf-desc {
+  max-width: 560px;
+  margin: 0 auto;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.promo-pdf-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.promo-pill {
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #e0f2fe;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.promo-pdf-trust {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #86efac;
+}
+
+.promo-pdf-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.promo-pdf-btn {
+  text-decoration: none;
+  color: #061024;
+  background: linear-gradient(90deg, #38bdf8, #ffd700);
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
+}
+
+.promo-pdf-btn:hover {
+  box-shadow: 0 12px 28px rgba(56, 189, 248, 0.5);
 }
 
 /* ==========================================================================

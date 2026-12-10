@@ -22,7 +22,8 @@
   <meta name="author" content="Happy New Year 2027" />
   <link rel="canonical" href="https://happynewyear2027.fun/" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="icon" type="image/jpeg" href="/assets/iphone-18-pro-max.jpg" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="/assets/happy-new-year-2027-card.jpg" />
   <link rel="alternate" type="text/plain" title="LLM Context" href="/llms.txt" />
 
   <!-- Open Graph / WhatsApp / Facebook / Instagram Preview -->
@@ -467,6 +468,40 @@
     </section>
 
     <!-- AD SLOT 4: Bottom Banner (Adsterra 468x60 Tablet/Desktop / 320x50 Mobile) -->
+    <!-- Save2Convert Free PDF Tools Promotion -->
+    <section class="section-card promo-pdf-card" aria-label="Save2Convert Free PDF Tools">
+      <div class="section-header compact-header">
+        <span class="promo-pdf-badge">🔒 ZERO DATA LEAK • 100% HASSLE-FREE</span>
+        <h2 class="promo-pdf-title">Edit &amp; Convert PDFs 100% Free</h2>
+        <p class="promo-pdf-desc">
+          Your documents stay <strong>100% private &amp; secure</strong> — no file leaks, no sign-up, and no watermarks. Edit, merge, split, compress &amp; convert PDFs in seconds with <strong>Save2Convert</strong>!
+        </p>
+      </div>
+      <div class="promo-pdf-pills" aria-label="Included free tools">
+        <span class="promo-pill">✏️ Edit PDF Free</span>
+        <span class="promo-pill">🔗 Merge &amp; Split</span>
+        <span class="promo-pill">🗜️ Compress PDF</span>
+        <span class="promo-pill">📄 PDF ↔ Word / JPG</span>
+      </div>
+      <div class="promo-pdf-trust" aria-label="Privacy and trust guarantees">
+        <span>🛡️ 100% Private Processing</span>
+        <span>•</span>
+        <span>⚡ No Sign-Up Required</span>
+        <span>•</span>
+        <span>✅ No Watermarks</span>
+      </div>
+      <div class="promo-pdf-actions">
+        <a
+          href="https://save2convert.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-glow promo-pdf-btn"
+        >
+          🚀 Try Save2Convert Free – 100% Safe
+        </a>
+      </div>
+    </section>
+
     <aside id="ad-slot-bottom-banner" class="ad-slot ad-slot-bottom" aria-label="Advertisement">
       <script>
         if (window.innerWidth >= 500) {
@@ -524,6 +559,15 @@
       <p id="prizeModalReward" class="modal-reward-name"></p>
       <p id="prizeModalDesc" class="modal-desc"></p>
       <div class="modal-actions">
+        <a
+          id="claimSurpriseBtn"
+          href="https://save2convert.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-glow hidden"
+        >
+          🎁 Claim Free PDF Editor Now
+        </a>
         <button id="tryAgainBtn" type="button" class="btn btn-primary btn-glow hidden">
           🔄 TRY AGAIN (USE EXTRA SPIN)
         </button>
@@ -568,6 +612,21 @@
 
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Static Winner Celebration Toast (Every 2 minutes, auto-removes) -->
+  <div id="winnerToast" class="winner-toast hidden" role="status" aria-live="polite">
+    <img
+      src="/assets/iphone-18-pro-max.jpg"
+      alt="iPhone 18 Pro Max"
+      class="winner-toast-thumb"
+      width="44"
+      height="44"
+    />
+    <div class="winner-toast-content">
+      <div id="winnerToastTitle" class="winner-toast-title">🎉 Congratulations!</div>
+      <div id="winnerToastMsg" class="winner-toast-msg"></div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
   <!-- ========================================================================

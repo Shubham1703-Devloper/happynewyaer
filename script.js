@@ -44,45 +44,51 @@
     },
     {
       visualIndex: 1,
-      id: 'voucher-10',
-      label: '10% OFF',
-      subLabel: 'Voucher',
-      fullTitle: '10% OFF Shopping Voucher',
-      description: 'Yay! You unlocked a festive 10% OFF Shopping Voucher badge for New Year 2027!',
+      id: 'adidas-coupon',
+      label: 'ADIDAS',
+      subLabel: 'Coupon',
+      fullTitle: 'Adidas – Exclusive Coupon Code!',
+      description: 'Sneakerhead Deal! Unlock exclusive Adidas coupon codes & festive offers on shoes and sportswear. Tap Claim to visit Adidas!',
       color: '#b45309',
       accentColor: '#f59e0b',
       textColor: '#fffbeb',
-      icon: '🛍️',
+      icon: '👟',
       selectable: true,
       isExtraSpin: false,
+      claimUrl: 'https://www.adidas.com/',
+      claimLabel: '👟 Claim Adidas Coupon',
     },
     {
       visualIndex: 2,
-      id: 'discount-20',
-      label: '20% OFF',
-      subLabel: 'Special',
-      fullTitle: '20% OFF Special Discount',
-      description: 'Awesome spin! You won the 20% OFF Special Discount New Year celebration reward!',
+      id: 'zara-offer',
+      label: '30-70% OFF',
+      subLabel: 'ZARA',
+      fullTitle: 'ZARA – 30% to 70% OFF!',
+      description: 'Style Unlocked! Enjoy 30% to 70% OFF at ZARA on trending outfits & accessories.',
       color: '#b91c1c',
       accentColor: '#ef4444',
       textColor: '#fff1f2',
-      icon: '🏷️',
+      icon: '🛍️',
       selectable: true,
       isExtraSpin: false,
+      claimUrl: 'https://www.zara.com/',
+      claimLabel: '🛍️ Claim ZARA 30–70% OFF',
     },
     {
       visualIndex: 3,
-      id: 'mega-50',
-      label: '50% OFF',
-      subLabel: 'Mega Deal',
-      fullTitle: '50% OFF Mega Discount',
-      description: 'Mega Celebration! You landed on the 50% OFF Mega Discount spotlight reward!',
+      id: 'titan-watch',
+      label: '60% OFF',
+      subLabel: 'Titan Watch',
+      fullTitle: 'Titan Watch – 60% OFF + Promo Codes',
+      description: '60% OFF on the official Titan Watch website, alongside active promo codes valid through December 31, 2026!',
       color: '#c2410c',
       accentColor: '#fb923c',
       textColor: '#fff7ed',
-      icon: '🔥',
+      icon: '⌚',
       selectable: true,
       isExtraSpin: false,
+      claimUrl: 'https://www.titan.co.in/',
+      claimLabel: '⌚ Claim Titan 60% OFF',
     },
     {
       visualIndex: 4,
@@ -103,14 +109,16 @@
       id: 'free-gift',
       label: 'FREE GIFT',
       subLabel: 'Surprise!',
-      fullTitle: 'FREE GIFT / SPECIAL SURPRISE',
-      description: 'Woohoo! You unlocked a Special New Year 2027 Surprise Gift celebration!',
+      fullTitle: 'Save2Convert Free PDF Editor – 100% Free to Use!',
+      description: 'Special Surprise Unlocked! Edit, merge, split & convert PDFs 100% free on Save2Convert — zero data leak & no sign-up required!',
       color: '#6d28d9',
       accentColor: '#8b5cf6',
       textColor: '#f5f3ff',
       icon: '🎁',
       selectable: true,
       isExtraSpin: false,
+      claimUrl: 'https://save2convert.com/',
+      claimLabel: '🎁 Claim Free PDF Editor Now',
     },
   ];
 
@@ -163,6 +171,7 @@
     prizeModalTitle: document.getElementById('prizeModalTitle'),
     prizeModalReward: document.getElementById('prizeModalReward'),
     prizeModalDesc: document.getElementById('prizeModalDesc'),
+    claimSurpriseBtn: document.getElementById('claimSurpriseBtn'),
     tryAgainBtn: document.getElementById('tryAgainBtn'),
     goCreateShareBtn: document.getElementById('goCreateShareBtn'),
 
@@ -1036,6 +1045,14 @@
     els.prizeModalReward.textContent = prize.fullTitle;
     els.prizeModalDesc.textContent = prize.description;
 
+    if (prize.claimUrl && els.claimSurpriseBtn) {
+      els.claimSurpriseBtn.href = prize.claimUrl;
+      els.claimSurpriseBtn.textContent = prize.claimLabel || '🎁 Claim Reward Now';
+      els.claimSurpriseBtn.classList.remove('hidden');
+    } else if (els.claimSurpriseBtn) {
+      els.claimSurpriseBtn.classList.add('hidden');
+    }
+
     if (prize.isExtraSpin) {
       els.tryAgainBtn.classList.remove('hidden');
     } else {
@@ -1550,6 +1567,70 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     Static Bottom Winner Toast (Every 2 Minutes, Auto-Removes)
+     ------------------------------------------------------------------------ */
+  const STATIC_WINNERS = [
+    { name: 'Aarav Sharma', city: 'Mumbai, India', prize: 'iPhone 18 Pro Max' },
+    { name: 'Emily Johnson', city: 'New York, USA', prize: 'iPhone 18 Pro Max' },
+    { name: 'Liam Carter', city: 'London, UK', prize: 'iPhone 18 Pro Max' },
+    { name: 'Priya Patel', city: 'Ahmedabad, India', prize: 'iPhone 18 Pro Max' },
+    { name: 'Omar Al-Mansoor', city: 'Dubai, UAE', prize: 'iPhone 18 Pro Max' },
+    { name: 'Yuki Tanaka', city: 'Tokyo, Japan', prize: 'iPhone 18 Pro Max' },
+    { name: 'Lucas Silva', city: 'São Paulo, Brazil', prize: 'iPhone 18 Pro Max' },
+    { name: 'Sophia Müller', city: 'Berlin, Germany', prize: 'iPhone 18 Pro Max' },
+    { name: 'Noah Tremblay', city: 'Toronto, Canada', prize: 'iPhone 18 Pro Max' },
+    { name: 'Amara Okafor', city: 'Lagos, Nigeria', prize: 'iPhone 18 Pro Max' },
+    { name: 'Camille Laurent', city: 'Paris, France', prize: 'iPhone 18 Pro Max' },
+    { name: 'Ethan Wright', city: 'Sydney, Australia', prize: 'iPhone 18 Pro Max' },
+    { name: 'Min-ji Kim', city: 'Seoul, South Korea', prize: 'iPhone 18 Pro Max' },
+    { name: 'Mateo Rivera', city: 'Madrid, Spain', prize: 'iPhone 18 Pro Max' },
+    { name: 'Fatima Zahra', city: 'Riyadh, Saudi Arabia', prize: 'iPhone 18 Pro Max' },
+    { name: 'Rohan Verma', city: 'Delhi, India', prize: 'iPhone 18 Pro Max' },
+  ];
+
+  function initWinnerToastLoop() {
+    const toastEl = document.getElementById('winnerToast');
+    const titleEl = document.getElementById('winnerToastTitle');
+    const msgEl = document.getElementById('winnerToastMsg');
+    if (!toastEl || !titleEl || !msgEl) return;
+
+    const INTERVAL_MS = 2 * 60 * 1000; // Every 2 minutes
+    const DISPLAY_MS = 6000; // Auto-remove after 6 seconds
+    let currentIndex = Math.floor(Math.random() * STATIC_WINNERS.length);
+    let hideTimer = null;
+    let exitTimer = null;
+
+    function hideWinnerToast() {
+      if (toastEl.classList.contains('hidden')) return;
+      toastEl.classList.add('winner-toast-exit');
+      clearTimeout(exitTimer);
+      exitTimer = setTimeout(() => {
+        toastEl.classList.add('hidden');
+        toastEl.classList.remove('winner-toast-exit');
+      }, 350);
+    }
+
+    function showNextWinnerToast() {
+      if (document.hidden) return;
+      const winner = STATIC_WINNERS[currentIndex % STATIC_WINNERS.length];
+      currentIndex = (currentIndex + 1) % STATIC_WINNERS.length;
+
+      clearTimeout(hideTimer);
+      clearTimeout(exitTimer);
+      toastEl.classList.remove('winner-toast-exit', 'hidden');
+
+      titleEl.textContent = `🎉 Congratulations, ${winner.name}!`;
+      msgEl.textContent = `${winner.name} from ${winner.city} just won an ${winner.prize}! Happy New Year 2027!`;
+
+      hideTimer = setTimeout(hideWinnerToast, DISPLAY_MS);
+    }
+
+    // Show first winner toast shortly after visitor arrives, then every 2 minutes
+    setTimeout(showNextWinnerToast, 5000);
+    setInterval(showNextWinnerToast, INTERVAL_MS);
+  }
+
   function init() {
     initReceiverPersonalization();
     initCountdown();
@@ -1572,6 +1653,7 @@
 
     updateShareLinkPreview();
     bindEvents();
+    initWinnerToastLoop();
 
     // Launch one big firecracker rocket into the sky, blast, then reveal cards & wishes!
     celebrationBg.launchGrandIntroRocket(() => {
