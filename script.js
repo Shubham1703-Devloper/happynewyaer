@@ -1422,13 +1422,29 @@
     els.generatedWishCard.classList.remove('hidden');
   }
 
+  function downloadWishImage(name) {
+    try {
+      const canvas = buildWishImageCanvas(name);
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'friend';
+      const link = document.createElement('a');
+      link.download = `happy-new-year-2027-${slug}.png`;
+      link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   function buildWhatsAppMessage(name) {
     const personalUrl = buildPersonalizedShareUrl(name);
     return (
       `🎉 ${getNewYearPhrase()}! 🎉\n\n` +
       `May 2027 bring endless happiness, good health, peace, and success to you and your family! ✨\n` +
       `— Best Wishes from ${name} ❤️\n\n` +
-      `🎁 Open this special New Year link & play Spin & Win:\n` +
+      `✨ Tap this link to create your own wish & share with family and friends:\n` +
       `${personalUrl}`
     );
   }
@@ -1469,17 +1485,16 @@
 
     const personalUrl = buildPersonalizedShareUrl(name);
     const message = buildWhatsAppMessage(name);
-    const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 
-    // On mobile browsers supporting Web Share Level 2 files, share BOTH the generated image + link!
-    if (isTouchDevice && navigator.share && navigator.canShare) {
+    // Share BOTH the generated image + link via Web Share Level 2 when supported
+    if (navigator.share && navigator.canShare) {
       const imageFile = await generateWishImageFile(name);
       if (imageFile && navigator.canShare({ files: [imageFile] })) {
         event.preventDefault();
         try {
           await navigator.share({
             files: [imageFile],
-            title: `🎉 Happy New Year 2027 from ${name}`,
+            title: `🎉 ${getNewYearPhrase()} from ${name}`,
             text: message,
             url: personalUrl,
           });
@@ -1496,7 +1511,9 @@
       }
     }
 
-    showToast(`Opening WhatsApp to share your 2027 wish from ${name}!`);
+    // Desktop fallback: download the generated PNG card so user can attach it in WhatsApp Web
+    downloadWishImage(name);
+    showToast(`Card image downloaded & opening WhatsApp—attach the image to share!`);
   }
 
   async function handleInstagramShare(event) {

@@ -1104,11 +1104,21 @@ body.intro-pending .ad-rail {
 }
 
 .wish-card-body {
-  margin: 0;
+  margin: 0 0 16px;
   white-space: pre-line;
   font-size: 1.04rem;
   color: #fff;
   line-height: 1.7;
+}
+
+.wish-card-image {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto 14px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 215, 0, 0.55);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
 }
 
 .wish-card-actions {
