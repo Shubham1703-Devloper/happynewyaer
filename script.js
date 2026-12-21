@@ -661,6 +661,47 @@
 
   const celebrationBg = new CelebrationBackground(els.celebrationCanvas);
 
+  // Before Dec 31, 2026 at 11:00 PM local time: show "in Advance";
+  // from 11:00 PM on Dec 31, 2026 onward: show "Happy New Year 2027" only.
+  const NEW_YEAR_SWITCH_AT = new Date(2026, 11, 31, 23, 0, 0).getTime();
+  let lastAdvanceState = null;
+
+  function isAdvanceNewYearPeriod() {
+    return Date.now() < NEW_YEAR_SWITCH_AT;
+  }
+
+  function getNewYearHeadingText() {
+    return isAdvanceNewYearPeriod()
+      ? 'HAPPY NEW YEAR 2027 IN ADVANCE'
+      : 'HAPPY NEW YEAR 2027';
+  }
+
+  function getNewYearPhrase() {
+    return isAdvanceNewYearPeriod()
+      ? 'Happy New Year 2027 in Advance'
+      : 'Happy New Year 2027';
+  }
+
+  function updateGreetingPhaseText() {
+    const isAdvance = isAdvanceNewYearPeriod();
+    if (lastAdvanceState === isAdvance) return;
+    lastAdvanceState = isAdvance;
+
+    const headingText = getNewYearHeadingText();
+    document.querySelectorAll('.hero-title .shimmer-text').forEach((el) => {
+      el.textContent = headingText;
+    });
+    document.querySelectorAll('.hero-title').forEach((el) => {
+      el.classList.toggle('hero-title-advance', isAdvance);
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const senderName = sanitizeName(params.get('from') || '');
+    if (senderName) {
+      document.title = `🎉 ${getNewYearPhrase()} from ${senderName} – Spin & Win`;
+    }
+  }
+
   /* ------------------------------------------------------------------------
      Receiver Personalization (?from=)
      ------------------------------------------------------------------------ */
@@ -675,7 +716,7 @@
         `May 2027 bring lots of happiness, prosperity, good health, and success! — Best Wishes, ${senderName} ❤️`;
       els.personalizedHeroBanner.classList.remove('hidden');
       els.defaultHeroBanner.classList.add('hidden');
-      document.title = `🎉 Happy New Year 2027 from ${senderName} – Spin & Win`;
+      document.title = `🎉 ${getNewYearPhrase()} from ${senderName} – Spin & Win`;
     } else {
       els.personalizedHeroBanner.classList.add('hidden');
       els.defaultHeroBanner.classList.remove('hidden');
@@ -689,6 +730,7 @@
     const targetTime = new Date(2027, 0, 1, 0, 0, 0).getTime();
 
     function update() {
+      updateGreetingPhaseText();
       const diff = targetTime - Date.now();
       if (diff <= 0) {
         els.countdownGrid.classList.add('hidden');
@@ -1309,8 +1351,14 @@
     ctx.font = '700 62px Georgia, "Times New Roman", serif';
     ctx.fillText('2027', W / 2, 548);
 
+    if (isAdvanceNewYearPeriod()) {
+      ctx.fillStyle = '#7c5347';
+      ctx.font = '700 28px Georgia, "Times New Roman", serif';
+      ctx.fillText('IN ADVANCE', W / 2, 594);
+    }
+
     // Bottom calligraphic swirl divider
-    drawCardOrnament(ctx, W / 2, 618, true);
+    drawCardOrnament(ctx, W / 2, isAdvanceNewYearPeriod() ? 642 : 618, true);
 
     // Centered wishing message in dark brown sans-serif font
     ctx.fillStyle = '#4c3631';
@@ -1347,7 +1395,7 @@
 
   function buildWishText(name) {
     return (
-      `🎉 Happy New Year 2027! 🎉\n\n` +
+      `🎉 ${getNewYearPhrase()}! 🎉\n\n` +
       `A special New Year surprise is waiting for you and your family! - ${name}`
     );
   }
@@ -1376,7 +1424,7 @@
   function buildWhatsAppMessage(name) {
     const personalUrl = buildPersonalizedShareUrl(name);
     return (
-      `🎉 Happy New Year 2027! 🎉\n\n` +
+      `🎉 ${getNewYearPhrase()}! 🎉\n\n` +
       `A special New Year surprise is waiting for you and your family! - ${name}\n\n` +
       `🎁 Open this link and celebrate with a fun Spin & Win game:\n\n` +
       `${personalUrl}\n\n` +
@@ -1621,7 +1669,7 @@
       toastEl.classList.remove('winner-toast-exit', 'hidden');
 
       titleEl.textContent = `🎉 Congratulations, ${winner.name}!`;
-      msgEl.textContent = `${winner.name} from ${winner.city} just won an ${winner.prize}! Happy New Year 2027!`;
+      msgEl.textContent = `${winner.name} from ${winner.city} just won an ${winner.prize}! ${getNewYearPhrase()}!`;
 
       hideTimer = setTimeout(hideWinnerToast, DISPLAY_MS);
     }
