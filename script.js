@@ -1369,8 +1369,8 @@
 
     // Bold dark brown sender signature
     ctx.fillStyle = '#3e2622';
-    ctx.font = '700 40px Georgia, "Times New Roman", serif';
-    ctx.fillText(`— ${name}`, W / 2, 934);
+    ctx.font = '700 34px Georgia, "Times New Roman", serif';
+    ctx.fillText(`Best Wishes 2027 — ${name}`, W / 2, 934, W - 120);
 
     return canvas;
   }
@@ -1396,7 +1396,8 @@
   function buildWishText(name) {
     return (
       `🎉 ${getNewYearPhrase()}! 🎉\n\n` +
-      `A special New Year surprise is waiting for you and your family! - ${name}`
+      `May 2027 bring endless happiness, good health, peace, and success to you and your family! ✨\n` +
+      `— Best Wishes from ${name} ❤️`
     );
   }
 
@@ -1425,10 +1426,10 @@
     const personalUrl = buildPersonalizedShareUrl(name);
     return (
       `🎉 ${getNewYearPhrase()}! 🎉\n\n` +
-      `A special New Year surprise is waiting for you and your family! - ${name}\n\n` +
-      `🎁 Open this link and celebrate with a fun Spin & Win game:\n\n` +
-      `${personalUrl}\n\n` +
-      `Wishing you a wonderful 2027! ❤️`
+      `May 2027 bring endless happiness, good health, peace, and success to you and your family! ✨\n` +
+      `— Best Wishes from ${name} ❤️\n\n` +
+      `🎁 Open this special New Year link & play Spin & Win:\n` +
+      `${personalUrl}`
     );
   }
 
